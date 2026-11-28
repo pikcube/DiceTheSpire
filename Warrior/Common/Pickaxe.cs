@@ -11,7 +11,7 @@ namespace DiceTheSpire.Warrior.Common;
 public class Pickaxe() : TheWarriorCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9M, DamageProps.card), new CardsVar(1), new PowerVar<VulnerablePower>(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8M, DamageProps.card), new RepeatVar(3), new PowerVar<VulnerablePower>(1)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -23,16 +23,26 @@ public class Pickaxe() : TheWarriorCard(2, CardType.Attack, CardRarity.Common, T
             .WithHitFx(VfxCmd.bluntPath)
             .Execute(choiceContext);
 
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, DynamicVars.Vulnerable.IntValue,
-            Owner.Creature, cardPlay.Card);
+        ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
+        if (RunState is null || CombatState is null)
+        {
+            return;
+        }
+
+        for (int n = 0; n < DynamicVars.Repeat.IntValue; ++n)
+        {
+            await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, DynamicVars.Vulnerable.IntValue, Owner.Creature, cardPlay.Card);
+        }
+
+
+        //await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
-        DynamicVars.Vulnerable.UpgradeValueBy(1);
+        //DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars.Repeat.UpgradeValueBy(1);
 
     }
 

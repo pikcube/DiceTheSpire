@@ -1,5 +1,6 @@
 ﻿using BaseLib.Extensions;
 using DiceTheSpire.Shared.Commands;
+using DiceTheSpire.Shared.Powers;
 using DiceTheSpire.Shared.Utility;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,11 +13,11 @@ namespace DiceTheSpire.Warrior.Common;
 
 public class KnuckleDuster() : TheWarriorCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3), new PowerVar<VigorPower>(4M)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(BetterStaticHoverTips.Dodge), HoverTipFactory.FromPower<VigorPower>(DynamicVars.Power<VigorPower>().IntValue)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3), new PowerVar<KnuckleDusterStrengthPower>(2M)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(BetterStaticHoverTips.Dodge), HoverTipFactory.FromPower<StrengthPower>(DynamicVars.Power<KnuckleDusterStrengthPower>().IntValue)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, DynamicVars.Power<VigorPower>().IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<KnuckleDusterStrengthPower>(choiceContext, Owner.Creature, DynamicVars.Power<KnuckleDusterStrengthPower>().IntValue, Owner.Creature, this);
 
         await DodgeCmd.DodgeAsync(choiceContext, Owner, DynamicVars.Cards.IntValue, this);
 
@@ -24,7 +25,7 @@ public class KnuckleDuster() : TheWarriorCard(1, CardType.Skill, CardRarity.Comm
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<VigorPower>().UpgradeValueBy(2);
-        DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars.Power<KnuckleDusterStrengthPower>().UpgradeValueBy(2);
+        //DynamicVars.Cards.UpgradeValueBy(1);
     }
 }
