@@ -139,5 +139,8 @@
   "DICETHESPIRE-BUMP_SHIELD_POWER.title": "Bump Shield",
   "DICETHESPIRE-CRYSTALIZATION_POWER.description": "Draw extra cards each turn.\n[gold]Reroll[/gold] them.",
   "DICETHESPIRE-CRYSTALIZATION_POWER.smartDescription": "Draw {Amount} cards at the start of each turn,\n[gold]Reroll[/gold] the first {Amount} cards drawn.",
-  "DICETHESPIRE-CRYSTALIZATION_POWER.title": "Crystalize"
+  "DICETHESPIRE-CRYSTALIZATION_POWER.title": "Crystalize",
+  "DICETHESPIRE-SUPER_SET_POWER.description": "Draw cards whenever you draw a [gold]Quest[/gold].",
+  "DICETHESPIRE-SUPER_SET_POWER.smartDescription": "Draw {Amount:plural:a card|{Amount} cards} whenever you draw a [gold]Quest[/gold]",
+  "DICETHESPIRE-SUPER_SET_POWER.title": "Super Set"
 }

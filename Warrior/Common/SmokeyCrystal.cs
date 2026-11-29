@@ -23,7 +23,7 @@ public class SmokeyCrystal() : TheWarriorCard(0, CardType.Skill, CardRarity.Comm
         {
             if (card.EnergyCost.GetWithModifiers(CostModifiers.None) >= 0)
             {
-                await NudgeCmd.NudgeAsync(card, NudgeDuration.UntilPlayed, -1, true);
+                await NudgeCmd.NudgeAsync(card, NudgeDuration.UntilEndOfTurn, -1, true);
             }
         }
     }
