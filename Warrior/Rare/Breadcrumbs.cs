@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -34,17 +33,31 @@ public class Breadcrumbs() : TheWarriorCard(0, CardType.Skill, CardRarity.Rare, 
     protected override CardLocation GetResultLocationForCardPlay()
     {
         CardLocation locationForCardPlay = base.GetResultLocationForCardPlay();
-        if (this.CombatState == null || Owner.RunState == null || Owner == null || Owner.RunState.Rng.CombatTargets == null)
-            return locationForCardPlay;
-        List<Creature> list = this.CombatState.GetTeammatesOf(this.Owner.Creature).Where<Creature>((Func<Creature, bool>)(c => c != null && c.IsAlive && c.IsPlayer && c.Player != this.Owner)).ToList<Creature>();
-        if (list.Count == 0)
-            return locationForCardPlay;
-        locationForCardPlay.player = Owner.RunState.Rng.CombatTargets.NextItem(list).Player;
-        if (locationForCardPlay.pileType == PileType.Discard)
+        if (CombatState == null)
         {
-            locationForCardPlay.pileType = PileType.Draw;
-            locationForCardPlay.position = CardPilePosition.Random;
+            return locationForCardPlay;
         }
+
+        List<Creature> list =
+        [
+            .. CombatState.GetTeammatesOf(Owner.Creature)
+                .Where(c => c is { IsAlive: true, IsPlayer: true } && c.Player != Owner)
+        ];
+
+        if (list.Count == 0)
+        {
+            return locationForCardPlay;
+        }
+
+        locationForCardPlay.player = Owner.RunState.Rng.CombatTargets.NextItem(list)?.Player ?? Owner;
+
+        if (locationForCardPlay.pileType != PileType.Discard)
+        {
+            return locationForCardPlay;
+        }
+
+        locationForCardPlay.pileType = PileType.Draw;
+        locationForCardPlay.position = CardPilePosition.Random;
         return locationForCardPlay;
     }
     protected override void OnUpgrade()
