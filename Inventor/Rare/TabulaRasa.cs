@@ -14,6 +14,7 @@ public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare,
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ShockModel.Shock];
+
     protected override IEnumerable<IHoverTip> ExtraInventorHoverTips => [HoverTipFactory.FromKeyword(ShockModel.Shock)];
 
     protected override bool HasEnergyCostX => true;
@@ -23,19 +24,21 @@ public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare,
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         int drawNum = cardPlay.Card.ResolveEnergyXValue();
-        IReadOnlyList<CardModel> cardsInHand = PileType.Hand.GetPile(Owner).Cards;
-        foreach (CardModel card in cardsInHand.ToArray())
+        CardModel[] cardsInHand = [.. PileType.Hand.GetPile(Owner).Cards];
+        if (!IsUpgraded)
         {
-            await ShockModel.ShockCardAsync(choiceContext, card);
+            await CardCmd.Discard(choiceContext, cardsInHand);
+        }
+        foreach (CardModel card in cardsInHand)
+        {
+            if (IsUpgraded)
+            {
+                await ShockModel.ShockCardAsync(choiceContext, card);
+            }
             await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
         }
         
         await CardPileCmd.Draw(choiceContext, drawNum, Owner);
         
-    }
-
-    protected override void OnUpgrade()
-    {
-        DynamicVars.Energy.UpgradeValueBy(1);
     }
 }
