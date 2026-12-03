@@ -27,7 +27,7 @@ public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare,
         foreach (CardModel card in cardsInHand.ToArray())
         {
             await ShockModel.ShockCardAsync(choiceContext, card);
-            await PlayerCmd.GainEnergy(card.EnergyCost.GetAmountToSpend(), Owner);
+            await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
         }
         
         await CardPileCmd.Draw(choiceContext, drawNum, Owner);
