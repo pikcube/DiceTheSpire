@@ -30,7 +30,7 @@
   "DICETHESPIRE-GLUE.title": "Glue",
   "DICETHESPIRE-BUCKLER.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "DICETHESPIRE-BUCKLER.title": "Buckler",
-  "DICETHESPIRE-TARGET_SHIELD.description": "Gain [gold]Dexterity[/gold] at the start of the next 5 turns.{IfUpgraded:show:\nGain 1 [gold]Dexterity[/gold].|}",
+  "DICETHESPIRE-TARGET_SHIELD.description": "Gain {TargetShieldPower:diff()} [gold]Block[/gold] each time you [gold]Discard[/gold] a card.",
   "DICETHESPIRE-TARGET_SHIELD.title": "Target Shield",
   "DICETHESPIRE-CRYSTAL_SWORD.description": "Deal damage equal to the energy cost of your deck.\n(Currently {CalculatedDamage:diff()})",
   "DICETHESPIRE-CRYSTAL_SWORD.title": "Crystal Sword",
