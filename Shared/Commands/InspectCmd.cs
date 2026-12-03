@@ -18,6 +18,17 @@ public static class InspectCmd
     public static async Task<int> InspectAsync(PlayerChoiceContext choiceContext, Player player, int cards)
     {
         CardPile drawPile = PileType.Draw.GetPile(player);
+
+        if (drawPile.Cards.Count < cards)
+        {
+            CardModel[] currentDrawPile = [.. drawPile.Cards];
+            await CardPileCmd.Shuffle(choiceContext, player);
+            foreach (CardModel card in currentDrawPile)
+            {
+                await CardPileCmd.Add(currentDrawPile, PileType.Draw, CardPilePosition.Top, null, true);
+            }
+        }
+
         CardModel[] selectedCards = [.. await BaseLibCardSelectCmd.FromCombatPileInOrder(choiceContext, drawPile, player, new CardSelectorPrefs(DiceySelection.ToShock, 0, cards), c => drawPile.Cards.IndexOf(c) < cards)];
 
         await CardPileCmd.Add(selectedCards, PileType.Exhaust, skipVisuals: true);
