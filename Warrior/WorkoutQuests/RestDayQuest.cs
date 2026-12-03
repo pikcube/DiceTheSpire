@@ -1,4 +1,4 @@
-﻿using DiceTheSpire.Shared.Interfaces;
+﻿using DiceTheSpire.Shared.Listeners;
 using DiceTheSpire.Warrior.WorkoutRewards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;

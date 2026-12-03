@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace DiceTheSpire.Shared.Listeners;
+namespace DiceTheSpire.Shared.Interfaces;
 
 public interface ISimpleCalculatedDamageCard
 {

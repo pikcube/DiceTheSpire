@@ -1,6 +1,6 @@
 ﻿using MegaCrit.Sts2.Core.Entities.Players;
 
-namespace DiceTheSpire.Shared.Interfaces;
+namespace DiceTheSpire.Shared.Listeners;
 
 public interface IAfterRestingListener
 {

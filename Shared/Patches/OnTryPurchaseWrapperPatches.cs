@@ -1,5 +1,5 @@
 ﻿using BaseLib.Abstracts;
-using DiceTheSpire.Shared.Interfaces;
+using DiceTheSpire.Shared.Listeners;
 using DiceTheSpire.Shared.Utility;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Merchant;
