@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace DiceTheSpire.Warrior.Uncommon;
 
-public class FireBreath() : TheWarriorCard(3, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class FireBreath() : TheWarriorCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WarriorFireBreathPower>(2M), new PowerVar<FuryPower>(1M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>(DynamicVars.Power<WarriorFireBreathPower>().IntValue), HoverTipFactory.FromPower<FuryPower>()];

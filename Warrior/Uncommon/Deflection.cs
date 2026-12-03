@@ -1,5 +1,6 @@
 ﻿using BaseLib.Extensions;
 using DiceTheSpire.Shared.Powers;
+using DiceTheSpire.Shared.Utility;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -10,11 +11,10 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DiceTheSpire.Warrior.Uncommon;
 
-public class Deflection() : TheWarriorCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class Deflection() : TheWarriorCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(12M, BlockProps.card), new PowerVar<DeflectionPower>(2M), new PowerVar<VigorPower>(2M)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>(DynamicVars.Power<VigorPower>().IntValue), HoverTipFactory.FromPower<DeflectionPower>(DynamicVars.Power<DeflectionPower>().IntValue)];
-    public override bool GainsBlock => true;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ReflectPower>(1M)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ReflectPower>()];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
 
@@ -23,15 +23,12 @@ public class Deflection() : TheWarriorCard(2, CardType.Skill, CardRarity.Uncommo
             return;
         }
 
-        await PowerCmd.Apply<DeflectionPower>(choiceContext, Owner.Creature, DynamicVars.Power<DeflectionPower>().IntValue, Owner.Creature, this);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+        await PowerCmd.Apply<ReflectPower>(choiceContext, Owner.Creature, DynamicVars.Power<ReflectPower>().IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(2);
-        DynamicVars.Power<VigorPower>().UpgradeValueBy(1);
-        DynamicVars.Power<DeflectionPower>().UpgradeValueBy(1);
+        AddKeyword(CardKeyword.Retain);
     }
 
 }

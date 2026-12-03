@@ -1,4 +1,5 @@
 ﻿using DiceTheSpire.Inventor.Gadgets;
+using DiceTheSpire.Shared.Interfaces;
 using DiceTheSpire.Shared.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -9,11 +10,12 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace DiceTheSpire.Inventor.Rare;
 
-public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare, TargetType.Self), IScrapCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ShockModel.Shock];
+
     protected override IEnumerable<IHoverTip> ExtraInventorHoverTips => [HoverTipFactory.FromKeyword(ShockModel.Shock)];
 
     protected override bool HasEnergyCostX => true;
@@ -23,19 +25,16 @@ public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare,
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         int drawNum = cardPlay.Card.ResolveEnergyXValue();
-        IReadOnlyList<CardModel> cardsInHand = PileType.Hand.GetPile(Owner).Cards;
-        foreach (CardModel card in cardsInHand.ToArray())
+        CardModel[] cardsInHand = [.. PileType.Hand.GetPile(Owner).Cards];
+
+        foreach (CardModel card in cardsInHand)
         {
             await ShockModel.ShockCardAsync(choiceContext, card);
-            await PlayerCmd.GainEnergy(card.EnergyCost.GetAmountToSpend(), Owner);
+            await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
         }
         
         await CardPileCmd.Draw(choiceContext, drawNum, Owner);
-        
     }
 
-    protected override void OnUpgrade()
-    {
-        DynamicVars.Energy.UpgradeValueBy(1);
-    }
+    public bool IsAlwaysOfferedAsScrap => !IsUpgraded;
 }
