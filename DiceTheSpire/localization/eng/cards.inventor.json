@@ -185,7 +185,7 @@
   "DICETHESPIRE-STEINWAY_AXE.title": "Steinway Axe",
   "DICETHESPIRE-STRIKE_INVENTOR.description": "Deal {Damage:diff()} damage.",
   "DICETHESPIRE-STRIKE_INVENTOR.title": "Strike",
-  "DICETHESPIRE-TABULA_RASA.description": "{IfUpgraded:show:[gold]Shock[/gold]|Discard} your [gold]Hand[/gold].\nGain {Energy:diceIcons()} per card {IfUpgraded:show:[gold]Shocked[/gold]|Discarded}.\nDraw X cards.",
+  "DICETHESPIRE-TABULA_RASA.description": "[gold]Shock[/gold] your [gold]Hand[/gold].\nGain {Energy:diceIcons()} per card [gold]Shocked[/gold].\nDraw X cards.{IfUpgraded:show:|\nAlways offered as [gold]Scrap[/gold].}",
   "DICETHESPIRE-TABULA_RASA.title": "Tabula Rasa",
   "DICETHESPIRE-THIS_IS_FINE.description": "[gold]Held[/gold]: Play and [gold]Shock[/gold] the top {IfUpgraded:show:2 cards|card} of your draw pile.",
   "DICETHESPIRE-THIS_IS_FINE.title": "This Is Fine",

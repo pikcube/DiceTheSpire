@@ -1,4 +1,5 @@
 ﻿using DiceTheSpire.Inventor.Gadgets;
+using DiceTheSpire.Shared.Interfaces;
 using DiceTheSpire.Shared.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -9,7 +10,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace DiceTheSpire.Inventor.Rare;
 
-public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare, TargetType.Self), IScrapCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
 
@@ -25,20 +26,15 @@ public class TabulaRasa() : TheInventorCard(-1, CardType.Skill, CardRarity.Rare,
     {
         int drawNum = cardPlay.Card.ResolveEnergyXValue();
         CardModel[] cardsInHand = [.. PileType.Hand.GetPile(Owner).Cards];
-        if (!IsUpgraded)
-        {
-            await CardCmd.Discard(choiceContext, cardsInHand);
-        }
+
         foreach (CardModel card in cardsInHand)
         {
-            if (IsUpgraded)
-            {
-                await ShockModel.ShockCardAsync(choiceContext, card);
-            }
+            await ShockModel.ShockCardAsync(choiceContext, card);
             await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
         }
         
         await CardPileCmd.Draw(choiceContext, drawNum, Owner);
-        
     }
+
+    public bool IsAlwaysOfferedAsScrap => !IsUpgraded;
 }
