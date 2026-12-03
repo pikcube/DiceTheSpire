@@ -14,7 +14,7 @@ public class RawAmbition() : TheThiefCard(3, CardType.Power, CardRarity.Rare, Ta
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (CombatState is null)
+        if (CombatState is null || cardPlay.Card != this)
         {
             return;
         }

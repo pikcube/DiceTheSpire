@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Rooms;
 
 namespace DiceTheSpire.Shared.Powers;
 
@@ -19,7 +20,7 @@ public class RawAmbitionPower : DiceTheSpirePower
             return;
         }
 
-        await PlayerCmd.GainEnergy(1, cardPlay.Card.Owner);
-        cardPlay.Card.EnergyCost.AddThisTurn(1);
+        await PlayerCmd.GainEnergy(Amount, cardPlay.Card.Owner);
+        cardPlay.Card.EnergyCost.AddThisTurn(Amount);
     }
 }
