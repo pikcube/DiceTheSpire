@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DiceTheSpire.Inventor.Powers;
-public class EquilibriumPower : DiceTheSpirePower
+public class ShoryukenPower : DiceTheSpirePower
 {
     public override PowerType Type => PowerType.Buff;
 

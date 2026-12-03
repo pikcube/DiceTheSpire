@@ -14,3 +14,4 @@ Shoryuken : Smith at a restsite
 Somersault : Enter 4 ? rooms
 StrengthTraining : Add 3 powers to your deck
 Stunlock : Remove this card
+
