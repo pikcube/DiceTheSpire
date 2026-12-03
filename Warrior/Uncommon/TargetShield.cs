@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace DiceTheSpire.Warrior.Uncommon;
 
-public class TargetShield() : TheWarriorCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
+public class TargetShield() : TheWarriorCard(3, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Sly];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TargetShieldPower>(2M)];

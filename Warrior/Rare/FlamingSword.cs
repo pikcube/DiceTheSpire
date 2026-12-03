@@ -7,9 +7,9 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 
-namespace DiceTheSpire.Warrior.Uncommon;
+namespace DiceTheSpire.Warrior.Rare;
 
-public class FlamingSword() : TheWarriorCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class FlamingSword() : TheWarriorCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     private int TimesPlayed { get; set; }
     protected override IEnumerable<DynamicVar> CanonicalVars => [.. MakeCalculatedVar("ScalingStrengthPower", 2, Bonus)];

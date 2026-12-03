@@ -18,7 +18,7 @@ public class TwoHandedSword() : TheWarriorCard(3, CardType.Attack, CardRarity.Co
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(8M, DamageProps.card),
-        new PowerVar<FuryPower>(2M),
+        new PowerVar<FuryPower>(1M),
         new HitCountVar(2)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FuryPower>(DynamicVars.Power<FuryPower>().IntValue)];
