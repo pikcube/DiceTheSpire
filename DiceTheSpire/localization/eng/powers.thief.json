@@ -83,5 +83,8 @@
   "DICETHESPIRE-HONEY_POWER.title": "Honey",
   "DICETHESPIRE-CAMOUFLAGE_POWER.description": "When you play an off-class card, gain 3 [gold]Block[/gold].",
   "DICETHESPIRE-CAMOUFLAGE_POWER.smartDescription": "When you play an off-class card, gain {Amount} [gold]Block[/gold].",
-  "DICETHESPIRE-CAMOUFLAGE_POWER.title": "Camouflage"
+  "DICETHESPIRE-CAMOUFLAGE_POWER.title": "Camouflage",
+  "DICETHESPIRE-PICNIC_BASKET_POWER.description": "At the start of your turn, add a [gold]Pip[/gold] to your [gold]Hand[/gold].",
+  "DICETHESPIRE-PICNIC_BASKET_POWER.smartDescription": "At the start of your turn, add {Amount:plural:a [gold]Pip[/gold]|{Amount} [gold]Pips[/gold]} to your [gold]Hand[/gold].",
+  "DICETHESPIRE-PICNIC_BASKET_POWER.title": "Picnic Basket"
 }
