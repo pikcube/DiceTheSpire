@@ -39,8 +39,7 @@ public static class ModifyCardOnPlay
     static IEnumerable<MethodBase> TargetMethods() =>
         PatchingUtilities.TargetMethodOverrides(typeof(CardModel), "OnPlay");
 
-    public static bool Prefix(ref Task __result, CardModel __instance, PlayerChoiceContext choiceContext,
-        CardPlay cardPlay)
+    public static bool Prefix(ref Task __result, CardModel __instance, PlayerChoiceContext __0, CardPlay __1)
     {
         if (__instance.RunState is null || !__instance.Keywords.Contains(CardKeyword.Unplayable))
         {
@@ -52,7 +51,7 @@ public static class ModifyCardOnPlay
             return true;
         }
 
-        __result = newOnPlay(choiceContext, cardPlay);
+        __result = newOnPlay(__0, __1);
         return false;
     }
 }
