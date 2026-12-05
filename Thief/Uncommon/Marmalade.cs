@@ -24,6 +24,6 @@ public class Marmalade() :TheThiefCard(1, CardType.Power, CardRarity.Uncommon, T
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<MarmaladePower>().UpgradeValueBy(2);
+        DynamicVars.Power<MarmaladePower>().UpgradeValueBy(1);
     }
 }
