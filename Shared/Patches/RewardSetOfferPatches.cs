@@ -10,7 +10,7 @@ namespace DiceTheSpire.Shared.Patches;
 [TempoPatch(typeof(RewardsSet), nameof(RewardsSet.Offer))]
 public static class RewardSetOfferPatches
 {
-    [TempoPrefixAsync]
+    [TempoAsyncPrefix]
     public static async Task BeforeRewardsAsync(RewardsSet __instance)
     {
         if (__instance.Player.Character is not TheInventor ||

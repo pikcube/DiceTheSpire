@@ -10,7 +10,7 @@ namespace DiceTheSpire.Shared.Patches;
 [TempoPatch(typeof(BlockPotion), "OnUse")]
 public static class TempoTestPatches
 {
-    [TempoPrefixAsync]
+    [TempoAsyncPrefix]
     public static async Task<ITempoReturn> BlockPotionsNowDamageYou(PlayerChoiceContext choiceContext, Creature? target)
     {
         ArgumentNullException.ThrowIfNull(target);
