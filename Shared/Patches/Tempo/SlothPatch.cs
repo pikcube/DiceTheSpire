@@ -1,5 +1,4 @@
 ﻿using BaseLib.Abstracts;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Models.Cards;
 using TempoLib.TempoLibCode;
 

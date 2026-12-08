@@ -1,9 +1,7 @@
 ﻿using DiceTheSpire.Shared.Listeners;
 using DiceTheSpire.Shared.Utility;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Nodes.Cards;
 using TempoLib.TempoLibCode;
 
 namespace DiceTheSpire.Shared.Patches.Tempo;
@@ -14,7 +12,7 @@ public static class RemoveFromDeckPatches
     public static async Task Prefix(TempoRef<IReadOnlyList<CardModel>> cards)
     {
         List<CardModel> allowed = [];
-        foreach (CardModel c in cards.Value.ToArray())
+        foreach (CardModel c in cards.Value)
         {
             if (c.RunState is null)
             {
