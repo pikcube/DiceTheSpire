@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.Models.Potions;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Harmony;
 
 public static class RerollPatches
 {

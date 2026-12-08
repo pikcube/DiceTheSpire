@@ -1,4 +1,5 @@
 ﻿using DiceTheSpire.Inventor;
+using DiceTheSpire.Shared.Patches.Tempo;
 using DiceTheSpire.Shared.Utility;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -8,7 +9,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using Pikcube.Common.Code.Extensions;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Harmony;
 
 [HarmonyPatch(typeof(NCombatUi), "OnCombatWon")]
 public class NoCombatRewardsPatch

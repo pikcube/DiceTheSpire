@@ -3,7 +3,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Harmony;
 
 [HarmonyPatch(typeof(NCard), "UpdateTypePlaque")]
 public class CardTypeDisplayPatch

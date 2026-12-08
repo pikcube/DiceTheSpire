@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rewards;
 using TempoLib.TempoLibCode;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Tempo;
 
 [TempoPatch(typeof(CardReward), "OnSelect")]
 public class CardRewardToolTipPatch() : CustomSingletonModel(HookType.Run)

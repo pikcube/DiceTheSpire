@@ -3,7 +3,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Localization;
 using SmartFormat;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Harmony;
 
 [HarmonyPatch(typeof(LocManager), "LoadLocFormatters")]
 public static class StringFormatterPatches

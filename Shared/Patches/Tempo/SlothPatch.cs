@@ -1,10 +1,11 @@
 ﻿using BaseLib.Abstracts;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models.Cards;
+using TempoLib.TempoLibCode;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Tempo;
 
-[HarmonyPatch(typeof(Sloth), nameof(Sloth.OnChosen))]
+[TempoPatch(typeof(Sloth), nameof(Sloth.OnChosen))]
 public class SlothPatch() : CustomSingletonModel(HookType.Combat)
 {
     public static bool IsKnowledgeDemonDoingStuff => SlothsInProgress.Count > 0;
@@ -22,9 +23,8 @@ public class SlothPatch() : CustomSingletonModel(HookType.Combat)
         SlothsInProgress.Add(__instance);
     }
 
-    public static async Task Postfix(Task __result, Sloth __instance)
+    public static void Postfix(Sloth __instance)
     {
-        await __result;
         SlothsInProgress.Remove(__instance);
     }
 }

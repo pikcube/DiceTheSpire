@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
 using Pikcube.Common.Code.Extensions;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Harmony;
 
 [HarmonyPatch(typeof(CardModel), nameof(CardModel.SetToFreeThisCombat))]
 public static class FreeToPlayCardThisCombatPatches

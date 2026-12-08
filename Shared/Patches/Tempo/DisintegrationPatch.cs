@@ -1,10 +1,10 @@
 ﻿using BaseLib.Abstracts;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Models.Cards;
+using TempoLib.TempoLibCode;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Tempo;
 
-[HarmonyPatch(typeof(Disintegration), nameof(Disintegration.OnChosen))]
+[TempoPatch(typeof(Disintegration), nameof(Disintegration.OnChosen))]
 public class DisintegrationPatch() : CustomSingletonModel(HookType.Combat)
 {
     public static bool IsKnowledgeDemonDoingStuff => DisintegrationsInProgress.Count > 0;
@@ -22,9 +22,8 @@ public class DisintegrationPatch() : CustomSingletonModel(HookType.Combat)
         DisintegrationsInProgress.Add(__instance);
     }
 
-    public static async Task Postfix(Task __result, Disintegration __instance)
+    public static void Postfix(Disintegration __instance)
     {
-        await __result;
         DisintegrationsInProgress.Remove(__instance);
     }
 }

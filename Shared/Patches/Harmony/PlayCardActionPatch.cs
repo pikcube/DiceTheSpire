@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using Pikcube.Common.Code.Extensions;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Harmony;
 
 
 [HarmonyPatch(typeof(PlayCardAction), "ExecuteAction", MethodType.Async)]

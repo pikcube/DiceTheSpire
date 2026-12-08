@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using TempoLib.TempoLibCode;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Tempo;
 
 [TempoPatch(typeof(RewardsSet), nameof(RewardsSet.Offer))]
 public static class RewardSetOfferPatches
