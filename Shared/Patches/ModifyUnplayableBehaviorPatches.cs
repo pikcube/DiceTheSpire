@@ -1,11 +1,7 @@
-﻿using System.Reflection;
-using DiceTheSpire.Shared.Utility;
+﻿using DiceTheSpire.Shared.Utility;
 using HarmonyLib;
-using JetBrains.Annotations;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using Pikcube.Common.Code.Utility;
 
 namespace DiceTheSpire.Shared.Patches;
 
@@ -29,29 +25,5 @@ public static class ModifyUnplayableBehaviorPatches
         reason = UnplayableReason.None;
         preventer = null;
         return shouldModify;
-    }
-}
-
-[HarmonyPatch]
-public static class ModifyCardOnPlay
-{
-    [UsedImplicitly]
-    static IEnumerable<MethodBase> TargetMethods() =>
-        PatchingUtilities.TargetMethodOverrides(typeof(CardModel), "OnPlay");
-
-    public static bool Prefix(ref Task __result, CardModel __instance, PlayerChoiceContext __0, CardPlay __1)
-    {
-        if (__instance.RunState is null || !__instance.Keywords.Contains(CardKeyword.Unplayable))
-        {
-            return true;
-        }
-
-        if (!DiceyHooks.TryModifyUnplayableOnPlay(__instance.RunState, __instance.CombatState, __instance, out Func<PlayerChoiceContext, CardPlay, Task> newOnPlay))
-        {
-            return true;
-        }
-
-        __result = newOnPlay(__0, __1);
-        return false;
     }
 }
