@@ -46,7 +46,7 @@
   "DICETHESPIRE-IRON_SHIELD.title": "Iron Shield",
   "DICETHESPIRE-SWORD.description": "Deal {Damage:diff()} damage.\nGain [gold]Fury[/gold].",
   "DICETHESPIRE-SWORD.title": "Sword",
-  "DICETHESPIRE-TWO_HANDED_SWORD.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.\nGain 2 [gold]Fury[/gold].",
+  "DICETHESPIRE-TWO_HANDED_SWORD.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.\nGain [gold]Fury[/gold].",
   "DICETHESPIRE-TWO_HANDED_SWORD.title": "Two Handed Sword",
   "DICETHESPIRE-PRACTICE_ROLL.description": "Add a copy of [gold]Combat Roll[/gold] to your [gold]Hand[/gold] at the start of your turn.",
   "DICETHESPIRE-PRACTICE_ROLL.title": "Practice Roll",

@@ -34,6 +34,6 @@ public class AthleticSponsership : TheWarriorRelic
 
     public override RelicModel GetUpgradeReplacement()
     {
-        return ModelDb.Relic<CombatSpatula>();
+        return ModelDb.Relic<UnfinishedFitnessManual>();
     }
 }
