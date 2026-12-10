@@ -1,6 +1,6 @@
-﻿using DiceTheSpire.Shared.Listeners;
+﻿using DiceTheSpire.Inventor.Uncommon;
+using DiceTheSpire.Shared.Listeners;
 using DiceTheSpire.Shared.Utility;
-using DiceTheSpire.Warrior.Rare;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;

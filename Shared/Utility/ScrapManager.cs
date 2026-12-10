@@ -5,6 +5,7 @@ using DiceTheSpire.Inventor.Gadgets;
 using DiceTheSpire.Inventor.Powers;
 using DiceTheSpire.Shared.Interfaces;
 using DiceTheSpire.Shared.Relics;
+using DiceTheSpire.Warrior.Rare;
 using JetBrains.Annotations;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
@@ -341,6 +342,7 @@ public class ScrapManager() : CustomSingletonModel(HookType.Run), IRunInitialize
             TheBomb => nameof(BigBomb), //It's called The Bomb, obviously it should give you a bigger bomb.
             ByrdSwoop => nameof(ByrdNuggets), //I don't want killing the Byrd to be optimal, so you get 1 entire extra Max HP for scrapping it.
             GodByrd => nameof(Armageddon), //Good news, enemies have 1 HP next combat. Bad news, so do you.
+            QuickAttack => nameof(QuickerAttack), //This used to be an inventor card
             _ => null
         };
     }
