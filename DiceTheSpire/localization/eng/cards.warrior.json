@@ -74,7 +74,7 @@
   "DICETHESPIRE-MYSTERY_BOX.title": "Mystery Box",
   "DICETHESPIRE-SMOKEY_CRYSTAL.description": "Draw {Cards:diff()} cards.\nThey cost {Energy:diceIcons()} more this turn.",
   "DICETHESPIRE-SMOKEY_CRYSTAL.title": "Smokey Crystal",
-  "DICETHESPIRE-SHIELD_BASH.description": "Gain {ShieldBashPower:diff()} [gold]Vigor[/gold] each time you gain [gold]Block[/gold].",
+  "DICETHESPIRE-SHIELD_BASH.description": "Deal {Damage:diff()} damage.\nGain {Block:diff()} [gold]Block[/gold]",
   "DICETHESPIRE-SHIELD_BASH.title": "Shield Bash",
   "DICETHESPIRE-THICK_SKIN.description": "Gain {Block:diff()} [gold]Block[/gold].\nAdd {Cards:diff()} copies of\n{IfUpgraded:show:[gold]Combat Roll+[/gold]|[gold]Combat Roll[/gold]} to your [gold]Hand[/gold].",
   "DICETHESPIRE-THICK_SKIN.title": "Thick Skin",

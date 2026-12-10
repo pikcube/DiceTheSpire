@@ -8,9 +8,9 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
-namespace DiceTheSpire.Warrior.Uncommon;
+namespace DiceTheSpire.Warrior.Rare;
 
-public class ConfusingCrystal() : TheWarriorCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), ICrystalCard
+public class ConfusingCrystal() : TheWarriorCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), ICrystalCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(BetterStaticHoverTips.Reroll)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, CardKeyword.Ethereal];
