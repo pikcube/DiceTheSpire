@@ -11,10 +11,9 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace DiceTheSpire.Inventor.Uncommon;
+namespace DiceTheSpire.Inventor.Rare;
 
-
-public class PuppyPaws() : TheInventorCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class PuppyPaws() : TheInventorCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override string GetScrapId => nameof(AutoBump);
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(10, BlockProps.card)];

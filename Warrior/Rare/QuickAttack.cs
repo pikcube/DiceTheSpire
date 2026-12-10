@@ -1,18 +1,15 @@
-﻿using DiceTheSpire.Inventor.Gadgets;
-using MegaCrit.Sts2.Core.Commands;
+﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace DiceTheSpire.Inventor.Rare;
+namespace DiceTheSpire.Warrior.Rare;
 
 
-public class QuickAttack() : TheInventorCard(3, CardType.Attack, CardRarity.Rare, TargetType.RandomEnemy)
-{
-    public override string GetScrapId => nameof(QuickerAttack);
-
+public class QuickAttack() : TheWarriorCard(3, CardType.Attack, CardRarity.Rare, TargetType.RandomEnemy)
+{ 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(18, DamageProps.card)];
 
     public override async Task AfterAutoPrePlayPhaseEnteredEarly(PlayerChoiceContext choiceContext, Player player)

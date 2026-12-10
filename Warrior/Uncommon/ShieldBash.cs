@@ -1,16 +1,9 @@
-﻿using BaseLib.Extensions;
-using DiceTheSpire.Shared.DynamicVars;
-using DiceTheSpire.Shared.Powers;
+﻿using DiceTheSpire.Shared.DynamicVars;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
-using DiceTheSpire.Shared.Cards;
-using DiceTheSpire.Shared.Commands;
-using DiceTheSpire.Shared.Utility;
 using DiceTheSpire.Shared.Extensions;
 
 namespace DiceTheSpire.Warrior.Uncommon;
