@@ -12,6 +12,7 @@ namespace DiceTheSpire.Warrior.Rare;
 
 public class Spatulasword() : TheWarriorCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(15, DamageProps.card)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(BetterStaticHoverTips.Flip)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

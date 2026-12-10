@@ -8,11 +8,11 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using Pikcube.Common.Code.Powers;
 
-namespace DiceTheSpire.Warrior.Rare;
+namespace DiceTheSpire.Warrior.Uncommon;
 
-public class Shriek() : TheWarriorCard(0, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
+public class Shriek() : TheWarriorCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShriekStrengthDownPower>(15M), new PowerVar<BrokenMirrorPower>(1M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShriekStrengthDownPower>(10M), new PowerVar<BrokenMirrorPower>(1M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<CursedPower>()];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

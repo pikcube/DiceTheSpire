@@ -12,7 +12,7 @@ public class ShieldChargePower : DiceTheSpirePower
 {
 
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerStackType StackType => PowerStackType.Single;
 
 
     public override async Task AfterSideTurnEnd(
@@ -36,7 +36,7 @@ public class ShieldChargePower : DiceTheSpirePower
         //HookPlayerChoiceContext hookPlayerChoiceContext = new(this, card.Owner.NetId, CombatState, GameActionType.Combat);
         //await CreatureCmd.Damage(hookPlayerChoiceContext, CombatState.Enemies, Amount, DamageProps.nonCardUnpowered, Owner, null, null);
 
-        await PowerCmd.Decrement(this);
+        //await PowerCmd.Decrement(this);
 
     }
 

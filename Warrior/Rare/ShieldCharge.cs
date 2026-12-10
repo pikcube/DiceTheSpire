@@ -6,11 +6,10 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
-namespace DiceTheSpire.Warrior.Uncommon;
-public class ShieldCharge() : TheWarriorCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+namespace DiceTheSpire.Warrior.Rare;
+public class ShieldCharge() : TheWarriorCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShieldChargePower>(3)]; //, new CardsVar(1)
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShieldChargePower>(1)]; //, new CardsVar(1)
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -23,6 +22,6 @@ public class ShieldCharge() : TheWarriorCard(1, CardType.Skill, CardRarity.Uncom
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<ShieldChargePower>().UpgradeValueBy(2);
+        AddKeyword(CardKeyword.Innate);
     }
 }
