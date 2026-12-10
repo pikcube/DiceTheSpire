@@ -167,6 +167,8 @@
   "DICETHESPIRE-TACKLE.title": "Tackle",
   "DICETHESPIRE-IGNITE.description": "All players gain {FuryPower:diff()} [gold]Fury[/gold].",
   "DICETHESPIRE-IGNITE.title": "Ignite",
+  "DICETHESPIRE-TELEPORT.description": "All players [gold]Dodge[/gold] {Cards:diff()} cards.",
+  "DICETHESPIRE-TELEPORT.title": "Teleport",
   "DICETHESPIRE-CONFUSING_CRYSTAL.description": "[gold]Reroll[/gold] your [gold]Hand[/gold] each time you play a card this turn.",
   "DICETHESPIRE-CONFUSING_CRYSTAL.title": "Confusing Crystal",
   "DICETHESPIRE-SPATULA.description": "[gold]Flip[/gold] a card in [gold]Hand[/gold].",
