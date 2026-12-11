@@ -8,8 +8,8 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
-namespace DiceTheSpire.Warrior.Rare;
-public class Ignite() : TheWarriorCard(2, CardType.Skill, CardRarity.Rare, TargetType.AllAllies)
+namespace DiceTheSpire.Warrior.Uncommon;
+public class Ignite() : TheWarriorCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.AllAllies)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FuryPower>(1M), .. RangeVars.Make(2, 2)];
