@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Events;
 using Pikcube.Common.Code.Extensions;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Harmony;
 
 [HarmonyPatch(typeof(InfestedAutomaton), "GenerateInitialOptions")]
 public class InfestedAutomatonPatch

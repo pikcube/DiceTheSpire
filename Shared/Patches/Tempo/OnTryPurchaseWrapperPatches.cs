@@ -1,14 +1,14 @@
 ﻿using BaseLib.Abstracts;
 using DiceTheSpire.Shared.Listeners;
 using DiceTheSpire.Shared.Utility;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
+using TempoLib.TempoLibCode;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Tempo;
 
-[HarmonyPatch(typeof(MerchantEntry), nameof(MerchantEntry.OnTryPurchaseUnsynchronized))]
+[TempoPatch(typeof(MerchantEntry), nameof(MerchantEntry.OnTryPurchaseUnsynchronized))]
 public class OnTryPurchaseWrapperPatches() : CustomSingletonModel(HookType.Run)
 {
     public override Task BeforeRoomEntered(AbstractRoom room)
@@ -31,24 +31,19 @@ public class OnTryPurchaseWrapperPatches() : CustomSingletonModel(HookType.Run)
             return;
         }
 
-        ignoreCost = DiceyHooks.ShouldIgnoreMerchantCost(playerRunState, null, __instance, inventory,
-            out IIgnoreMerchantCostListener? merchantCostListener);
+        ignoreCost = DiceyHooks.ShouldIgnoreMerchantCost(playerRunState, null, __instance, inventory, out IIgnoreMerchantCostListener? merchantCostListener);
         if (merchantCostListener != null)
         {
             Preventers.Add(__instance, merchantCostListener);
         }
     }
 
-    public static async Task<bool> Postfix(Task<bool> __result, MerchantEntry __instance, MerchantInventory? inventory)
+    public static async Task Postfix(bool __result, MerchantEntry __instance, MerchantInventory? inventory)
     {
-        bool result = await __result;
-
         if (Preventers.TryGetValue(__instance, out IIgnoreMerchantCostListener? value))
         {
-            await value.AfterCostIgnored(__instance, inventory, result);
-        } 
-        
-        return result;
+            await value.AfterCostIgnored(__instance, inventory, __result);
+        }
     }
 
     private static Dictionary<MerchantEntry, IIgnoreMerchantCostListener> Preventers { get; set; } = [];

@@ -1,7 +1,6 @@
 ﻿using DiceTheSpire.Shared.Commands;
 using DiceTheSpire.Shared.DynamicVars;
 using Godot;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -11,63 +10,57 @@ using MegaCrit.Sts2.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Models.Potions;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using TempoLib.TempoLibCode;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Tempo;
 
 public static class RerollPatches
 {
-    [HarmonyPatch(typeof(ConfusedPower), "AfterCardDrawn")]
+    [TempoPatch(typeof(ConfusedPower), "AfterCardDrawn")]
     public static class ConfusedPatch
     {
-        public static bool Prefix(ref Task __result, PlayerChoiceContext choiceContext, ConfusedPower __instance, CardModel card)
+        public static async Task<ITempoReturn> Prefix(PlayerChoiceContext choiceContext, ConfusedPower __instance, CardModel card)
         {
             if (!RangeVars.TryGet(card, out _, out _) || card.Owner != __instance.Owner.Player || card.EnergyCost.Canonical < 0)
             {
-                return true;
+                return TempoReturn.Continue();
             }
-            __result = RerollCmd.RerollAsync(choiceContext, card, RerollDuration.Combat);
-            return false;
+            await RerollCmd.RerollAsync(choiceContext, card, RerollDuration.Combat);
+            return TempoReturn.Return();
         }
     }
 
-    [HarmonyPatch(typeof(Slither), "AfterCardDrawn")]
+    [TempoPatch(typeof(Slither), "AfterCardDrawn")]
     public static class SlitherPatch
     {
-        public static bool Prefix(ref Task __result, PlayerChoiceContext choiceContext, Slither __instance, CardModel card)
+        public static async Task<ITempoReturn> Prefix(PlayerChoiceContext choiceContext, Slither __instance, CardModel card)
         {
             if (!RangeVars.TryGet(card, out _, out _) || card != __instance.Card || __instance.Card.Pile?.Type != PileType.Hand)
             {
-                return true;
+                return TempoReturn.Continue();
             }
 
 
-            __result = RerollCmd.RerollAsync(choiceContext, card, RerollDuration.Combat);
-            return false;
+            await RerollCmd.RerollAsync(choiceContext, card, RerollDuration.Combat);
+            return TempoReturn.Return();
         }
     }
 
-    [HarmonyPatch(typeof(SneckoOil), "OnUse")]
+    [TempoPatch(typeof(SneckoOil), "OnUse")]
     public static class SneckoOilPatch
     {
-        public static bool Prefix(ref Task __result, SneckoOil __instance, PlayerChoiceContext choiceContext,
+        public static async Task<ITempoReturn> Prefix(SneckoOil __instance, PlayerChoiceContext choiceContext,
             Creature? target)
         {
-            __result = DoSneckoOil(__instance, choiceContext, target);
-            return false;
-        }
-
-        private static async Task DoSneckoOil(SneckoOil sneckoOil, PlayerChoiceContext choiceContext, Creature? target)
-        {
-            if (target?.Player is null)
-            {
-                return;
-            }
+            ArgumentNullException.ThrowIfNull(target?.Player);
             NCombatRoom.Instance?.PlaySplashVfx(target, new Color("6ec46f"));
-            await CardPileCmd.Draw(choiceContext, sneckoOil.DynamicVars.Cards.BaseValue, target.Player);
+            await CardPileCmd.Draw(choiceContext, __instance.DynamicVars.Cards.BaseValue, target.Player);
             foreach (CardModel card in PileType.Hand.GetPile(target.Player).Cards.Where(c => !c.EnergyCost.CostsX))
             {
                 await RerollCmd.RerollAsync(choiceContext, card, RerollDuration.UntilEndOfTurnOrPlayed);
             }
+
+            return TempoReturn.Return();
         }
     }
 }

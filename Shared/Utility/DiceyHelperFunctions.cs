@@ -1,7 +1,7 @@
 ﻿using DiceTheSpire.Inventor;
 using DiceTheSpire.Inventor.Powers;
 using DiceTheSpire.Shared.Extensions;
-using DiceTheSpire.Shared.Patches;
+using DiceTheSpire.Shared.Patches.Tempo;
 using DiceTheSpire.Shared.Powers;
 using DiceTheSpire.Shared.Unions;
 using DiceTheSpire.Thief;

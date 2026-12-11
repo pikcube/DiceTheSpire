@@ -2,7 +2,7 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models.Cards;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Tempo;
 
 [HarmonyPatch(typeof(WasteAway), nameof(WasteAway.OnChosen))]
 public class WasteAwayPatch() : CustomSingletonModel(HookType.Combat)
@@ -22,9 +22,8 @@ public class WasteAwayPatch() : CustomSingletonModel(HookType.Combat)
         WasteAwaysInProgress.Add(__instance);
     }
 
-    public static async Task Postfix(Task __result, WasteAway __instance)
+    public static void Postfix(WasteAway __instance)
     {
-        await __result;
         WasteAwaysInProgress.Remove(__instance);
     }
 }

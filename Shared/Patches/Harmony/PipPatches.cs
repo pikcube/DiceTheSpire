@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Random;
 using Pikcube.Common.Code.Extensions;
 using Pikcube.Common.Code.Utility;
 
-namespace DiceTheSpire.Shared.Patches;
+namespace DiceTheSpire.Shared.Patches.Harmony;
 
 [HarmonyPatch(typeof(NCard), "UpdateEnergyCostVisuals")]
 public static class PipPatches
