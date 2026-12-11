@@ -22,8 +22,8 @@ public class BackfirePower : DiceTheSpirePower
     private bool IsStupid { get; set; } //A hack to avoid overflowing the stack.
                                         //Set this to true to prevent this power from modifying damage that results from decreasing your max hp.
 
-    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (IsStupid)
         {

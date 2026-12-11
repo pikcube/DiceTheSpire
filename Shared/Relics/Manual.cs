@@ -42,7 +42,13 @@ public class Manual : TheInventorRelic, IModifyFlavorRelic
     public void ModifyFlavor(ref LocString locString)
     {
         CharacterStats? stats = SaveManager.Instance.Progress.GetStatsForCharacter(ModelDb.Character<TheInventor>().Id);
-        int index = stats?.TotalWins ?? 0;
+        int index = 0;
+        if (stats is not null)
+        {
+            index = stats.StandardStats.TotalWins + stats.StandardStatsMultiplayer.TotalWins +
+                    stats.BlitzStats.TotalWins + stats.BlitzStats.TotalWins +
+                    stats.DreadStats.TotalWins + stats.DreadStatsMultiplayer.TotalWins;
+        }
         switch (index)
         {
             case <=0:
