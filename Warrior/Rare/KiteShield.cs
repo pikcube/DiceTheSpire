@@ -14,7 +14,6 @@ public class KiteShield() : TheWarriorCard(6, CardType.Skill, CardRarity.Rare, T
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(40, BlockProps.card), .. RangeVars.Make(1, 6)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await base.OnPlay(choiceContext, cardPlay);
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }
 
