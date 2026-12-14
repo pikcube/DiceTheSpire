@@ -20,8 +20,6 @@ public class PersonalTraining() : TheWarriorCard(2, CardType.Skill, CardRarity.R
             return;
         }
 
-
-
         CardSelectorPrefs cardSelectorPrefs = new(DiceySelection.ToDupe, 1, 1);
         CardModel? card = (await CardSelectCmd.FromHand(choiceContext, Owner, cardSelectorPrefs, null, this)).SingleOrDefault();
         if (card is null || cardPlay.Target is null)
@@ -29,16 +27,19 @@ public class PersonalTraining() : TheWarriorCard(2, CardType.Skill, CardRarity.R
             return;
         }
 
-        if (card is not null)
-        {
-            List<CardModel> clones = [];
-            for (int n = 0; n < 1; ++n)
-            {
-                clones.Add(card.CreateClone());
-            }
+        // This code actually simplifies a lot when you only need to know one card and are already confidant it isn't null.
+        //if (card is not null)
+        //{
+        //    List<CardModel> clones = [];
+        //    for (int n = 0; n < 1; ++n)
+        //    {
+        //        clones.Add(card.CreateClone());
+        //    }
 
-            await CardPileCmd.AddGeneratedCardsToCombat(clones, PileType.Hand, cardPlay.Target.Player);
-        }
+        //    await CardPileCmd.AddGeneratedCardsToCombat(clones, PileType.Hand, cardPlay.Target.Player);
+        //}
+
+        await CardPileCmd.AddGeneratedCardToCombat(card.CreateClone(), PileType.Hand, cardPlay.Target.Player);
     }
     protected override void OnUpgrade()
     {
