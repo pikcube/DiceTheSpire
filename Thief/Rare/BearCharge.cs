@@ -15,7 +15,7 @@ public class BearCharge() : TheThiefCard(0, CardType.Skill, CardRarity.Rare, Tar
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FuryPower>(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FuryPower>()];
     public bool ShouldIgnoreFury => true;
-    public bool ShouldMaintainFury => false;
+    public bool ShouldMaintainFury => true;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
