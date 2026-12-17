@@ -1,9 +1,6 @@
 ﻿using DiceTheSpire.Inventor;
-using DiceTheSpire.Inventor.Powers;
 using DiceTheSpire.Shared.Extensions;
 using DiceTheSpire.Shared.Patches.Tempo;
-using DiceTheSpire.Shared.Powers;
-using DiceTheSpire.Shared.Unions;
 using DiceTheSpire.Thief;
 using DiceTheSpire.Warrior;
 using HarmonyLib;
@@ -13,7 +10,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -21,7 +17,6 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
-using Pikcube.Common.Code.Extensions;
 
 namespace DiceTheSpire.Shared.Utility;
 
@@ -33,80 +28,6 @@ public static class DiceyHelperFunctions
     {
         _ = runState;
         return false;
-    }
-
-    public static async Task ApplyRandomDebuffAsync(PlayerChoiceContext choiceContext, IRunState runState, Participant target, Participant? applier, CardModel? cardSource, bool silent = false)
-    {
-        PowerModel power;
-        decimal amount;
-
-        switch (GetNextRngForRandomDebuffs(runState, target, 9))
-        {
-            case 8:
-                power = ModelDb.Power<FreezePower>().StrongMutableClone(); //This is the only debuff in this table that doesn't stack
-                amount = 1;                                                //So we exclude it if the target is already frozen or if the target is a player
-                break;
-            case 7:
-                if (target.IsPlayer)
-                {
-                    power = ModelDb.Power<EnergyDownNextTurnPower>().StrongMutableClone();
-                    amount = 1;
-                }
-                else
-                {
-                    power = ModelDb.Power<PoisonPower>().StrongMutableClone();
-                    amount = 4;
-                }
-                break;
-            case 6:
-                if (target.IsPlayer)
-                {
-                    power = ModelDb.Power<NoDrawPower>().StrongMutableClone();
-                    amount = 1;
-                }
-                else
-                {
-                    power = ModelDb.Power<DarkShacklesPower>().StrongMutableClone();
-                    amount = 4;
-                }
-                break;
-            case 5:
-                power = ModelDb.Power<DoomPower>().StrongMutableClone();
-                amount = 5;
-                break;
-            case 4:
-                power = ModelDb.Power<ExhaustionPower>().StrongMutableClone();
-                amount = 1;
-                break;
-            case 3:
-                power = ModelDb.Power<ShrinkPower>().StrongMutableClone();
-                amount = 1;
-                break;
-            case 2:
-                power = ModelDb.Power<DebilitatePower>().StrongMutableClone();
-                amount = 1;
-                break;
-            case 1:
-                power = ModelDb.Power<WeakPower>().StrongMutableClone();
-                amount = 1;
-                break;
-            default:
-                power = ModelDb.Power<VulnerablePower>().StrongMutableClone();
-                amount = 1;
-                break;
-        }
-
-        await PowerCmd.Apply(choiceContext, power, target, amount, applier, cardSource, silent);
-    }
-
-    private static int GetNextRngForRandomDebuffs(IRunState runState, Creature target, int max)
-    {
-        if (target.HasPower<FreezePower>() || target.IsPlayer)
-        {
-            --max; //Freeze doesn't stack and realistically shouldn't be applied to the player, so we remove that index
-            //todo: Write a struct of some sort for this so we don't need to keep track of IDs like we're writing Assembly
-        }
-        return runState.Rng.CombatOrbGeneration.NextInt(max); //todo: swap this for a less stupid rng function
     }
 
     /// <summary>
@@ -160,15 +81,6 @@ public static class DiceyHelperFunctions
             }
 
             await CardCmd.AutoPlay(choiceContext, card, null);
-        }
-    }
-
-    public static async Task ShockRandomAsync(PlayerChoiceContext choiceContext, Player player, Rng rng, int count)
-    {
-        CardModel[] cardsToShock = [.. PileType.Hand.GetPile(player).Cards.TakeRandom(count, rng)];
-        foreach (CardModel card in cardsToShock)
-        {
-            await card.ShockAsync(choiceContext);
         }
     }
 

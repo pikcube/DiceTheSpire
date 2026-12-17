@@ -14,6 +14,13 @@ public readonly union Participant(Creature, Player, MonsterModel)
         _ => throw new InvalidCastException()
     };
 
+    public Creature Creature => this switch
+    {
+        Creature creature => creature,
+        Player player => player.Creature,
+        MonsterModel monster => monster.Creature
+    };
+
     public static implicit operator Creature(Participant participant) => participant switch
     {
         Creature c => c,

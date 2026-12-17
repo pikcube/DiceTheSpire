@@ -36,7 +36,7 @@ public class ResonancePower : DiceTheSpirePower
         {
             for (int n = 0; n < Amount; ++n)
             {
-                await DiceyHelperFunctions.ApplyRandomDebuffAsync(choiceContext, CombatState.RunState, creature, Owner, null);
+                await RandomDebuffManager.ApplyRandomDebuffAsync(choiceContext, CombatState.RunState, creature, Owner, null);
             }
         }
     }

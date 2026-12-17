@@ -23,7 +23,7 @@ public class VileVial : TheInventorPotion
         }
         for (int n = 0; n < DynamicVars["DebuffCount"].IntValue; ++n)
         {
-            await DiceyHelperFunctions.ApplyRandomDebuffAsync(choiceContext, Owner.RunState, target, Owner.Creature, null);
+            await RandomDebuffManager.ApplyRandomDebuffAsync(choiceContext, Owner.RunState, target, Owner.Creature, null);
         }
     }
 }

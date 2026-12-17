@@ -33,7 +33,7 @@ public class Dazzler() : TheInventorCard(1, CardType.Skill, CardRarity.Rare, Tar
         {
             foreach (Creature c in CombatState.Enemies)
             {
-                await DiceyHelperFunctions.ApplyRandomDebuffAsync(choiceContext, RunState, c, Owner.Creature, this);
+                await RandomDebuffManager.ApplyRandomDebuffAsync(choiceContext, RunState, c, Owner.Creature, this);
             }
         }
     }

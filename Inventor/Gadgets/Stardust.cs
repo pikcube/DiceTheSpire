@@ -29,7 +29,7 @@ public class Stardust() : GadgetModel(nameof(Stardust))
                 return;
             }
 
-            await DiceyHelperFunctions.ApplyRandomDebuffAsync(choiceContext, player.RunState, target, player.Creature, null);
+            await RandomDebuffManager.ApplyRandomDebuffAsync(choiceContext, player.RunState, target, player.Creature, null);
         }
     }
 
