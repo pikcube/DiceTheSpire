@@ -31,7 +31,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.9" PrivateAssets="All" />
+		<PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.10" PrivateAssets="All" />
 		<PackageReference Include="JetBrains.Annotations" Version="2026.2.0" PrivateAssets="All" />
 		<PackageReference Include="Pikcube.Alchyr.Sts2.ModAnalyzers" Version="0.3.10" PrivateAssets="All" />
 		<PackageReference Include="Pikcube.Common" Version="0.3.25" />
@@ -80,7 +80,6 @@
 		<None Condition="Exists('Directory.Build.props')" Include="Directory.Build.props" />
 		<None Include=".gitignore" />
 		<None Include="DiceTheSpire.json" />
-		<None Include="Directory.Build.props" />
 		<None Include="project.godot" />
 		<None Include="DiceTheSpire/**" />
 	</ItemGroup>

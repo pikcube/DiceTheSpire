@@ -9,7 +9,7 @@
   "dependencies": [
     {
       "id": "BaseLib",
-      "min_version": "v3.4.9"
+      "min_version": "v3.4.10"
     },
     {
       "id": "Pikcube.Common",
