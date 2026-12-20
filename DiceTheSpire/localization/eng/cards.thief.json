@@ -141,7 +141,7 @@
   "DICETHESPIRE-SINGULARITY.title": "Singularity",
   "DICETHESPIRE-SKELETON_KEY.description": "[gold]Exhaust[/gold] a card in your [gold]Hand[/gold].\nGain an additional card reward of that card's color.",
   "DICETHESPIRE-SKELETON_KEY.title": "Skeleton Key",
-  "DICETHESPIRE-SLIMEPICK.description": "Add {Cards:diff()} [gold]Pips[/gold] to your [gold]Hand[/gold].\nThey apply {PoisonPower:diff()} [gold]Poison[/gold] to ALL enemies.",
+  "DICETHESPIRE-SLIMEPICK.description": "Apply {PoisonPower:diff()} [gold]Poison[/gold].\nAdd {Cards:diff()} [gold]Pips[/gold] to your [gold]Hand[/gold].",
   "DICETHESPIRE-SLIMEPICK.title": "Slimepick",
   "DICETHESPIRE-SMOG_CLOUD.description": "Apply {PoisonPower:diff()} [gold]Poison[/gold] and {WeakPower:diff()} [gold]Weak[/gold] to ALL enemies.",
   "DICETHESPIRE-SMOG_CLOUD.title": "Smog Cloud",
