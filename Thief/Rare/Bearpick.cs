@@ -1,16 +1,18 @@
-﻿using DiceTheSpire.Shared.Cards;
+﻿using BaseLib.Abstracts;
+using DiceTheSpire.Shared.Cards;
+using DiceTheSpire.Shared.Powers;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 
 namespace DiceTheSpire.Thief.Rare;
 
-public class Bearpick() : TheThiefCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public class Bearpick() : TheThiefCard(2, CardType.Skill, CardRarity.Ancient, TargetType.Self), ITomeCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Pip>()];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Pip>(), HoverTipFactory.Static(StaticHoverTip.ReplayStatic)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -19,15 +21,11 @@ public class Bearpick() : TheThiefCard(1, CardType.Skill, CardRarity.Rare, Targe
             return;
         }
 
-        IEnumerable<CardModel> pips = await Pip.CreateInHandAsync(Owner, DynamicVars.Cards.IntValue, CombatState);
-        foreach (CardModel pip in pips)
-        {
-            ++pip.BaseReplayCount;
-        }
+        await PowerCmd.Apply<BearpickPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1);
+        EnergyCost.UpgradeBy(-1);
     }
 }

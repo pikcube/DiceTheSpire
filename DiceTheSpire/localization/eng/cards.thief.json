@@ -21,7 +21,7 @@
   "DICETHESPIRE-BEAR_SWIPE.title": "Bear Swipe",
   "DICETHESPIRE-BEAR_TRAP.description": "Enemy loses {StrengthPower:diff()} [gold]Strength[/gold].",
   "DICETHESPIRE-BEAR_TRAP.title": "Bear Trap",
-  "DICETHESPIRE-BEARPICK.description": "Add {Cards:diff()} [gold]Pips[/gold] to your [gold]Hand[/gold].\nThey have [gold]Replay[/gold] 1.",
+  "DICETHESPIRE-BEARPICK.description": "Your [gold]Pips[/gold] have [gold]Replay[/gold] 1.",
   "DICETHESPIRE-BEARPICK.title": "Bearpick",
   "DICETHESPIRE-BELL_PEPPERS.description": "Gain {StrengthPower:diff()} [gold]Strength[/gold] and {DexterityPower:diff()} [gold]Dexterity[/gold] this turn.",
   "DICETHESPIRE-BELL_PEPPERS.title": "Bell Peppers",
