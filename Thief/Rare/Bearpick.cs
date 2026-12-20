@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace DiceTheSpire.Thief.Rare;
 
-public class Bearpick() : TheThiefCard(2, CardType.Skill, CardRarity.Ancient, TargetType.Self), ITomeCard
+public class Bearpick() : TheThiefCard(2, CardType.Power, CardRarity.Ancient, TargetType.Self), ITomeCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Pip>(), HoverTipFactory.Static(StaticHoverTip.ReplayStatic)];
