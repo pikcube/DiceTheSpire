@@ -15,15 +15,7 @@ public class BearpickPower : DiceTheSpirePower, IModifyPipOnPlayListener
     public override PowerStackType StackType => PowerStackType.Counter;
     public bool ShouldModify(Pip pip) => pip.Owner == Owner.Player;
 
-    public LocString PipDescription 
-    {
-        get
-        {
-            LocString l = new LocString("powers", Id.Entry + ".pipDescription").WithDynamicVars(DynamicVars);
-            l.Add("Amount", Amount);
-            return l;
-        }
-    }
+    public LocString? PipDescription => null;
 
     public IEnumerable<IHoverTip> PipHoverTips => [HoverTipFactory.Static(StaticHoverTip.ReplayStatic)];
     public Task ModifyPipOnPlayAsync(PlayerChoiceContext choiceContext, CardPlay cardPlay, Pip pip)
