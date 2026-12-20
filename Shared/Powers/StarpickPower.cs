@@ -15,7 +15,6 @@ public class StarpickPower : DiceTheSpirePower, IModifyPipOnPlayListener
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new StarsVar(Amount)];
     public bool ShouldModify(Pip pip) => pip.Owner == Owner.Player;
 
     public LocString? PipDescription
