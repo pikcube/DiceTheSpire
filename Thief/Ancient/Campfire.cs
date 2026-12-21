@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace DiceTheSpire.Thief.Ancient;
 
-public class Campfire() : TheThiefCard(1, CardType.Power, CardRarity.Ancient, TargetType.Self), ITomeCard
+public class Campfire() : TheThiefCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1)];
 
