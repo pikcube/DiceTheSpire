@@ -2,7 +2,7 @@
 using DiceTheSpire.Shared.Utility;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
-using TempoLib.TempoLibCode;
+using TempoLib;
 
 namespace DiceTheSpire.Shared.Patches.Tempo;
 
@@ -20,7 +20,11 @@ public static class RemoveFromDeckPatches
                 continue;
             }
             bool isRemovalAllowed = !DiceyHooks.ShouldInterruptRemoval(c.RunState, c.CombatState, c, out IInterruptRemovalListener? listener);
-            if (!isRemovalAllowed && listener is not null)
+            if (isRemovalAllowed)
+            {
+                allowed.Add(c);
+            }
+            else if(listener is not null)
             {
                 await listener.AfterRemovalInterrupted(c);
             }

@@ -2,7 +2,7 @@
 using DiceTheSpire.Inventor;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rewards;
-using TempoLib.TempoLibCode;
+using TempoLib;
 
 namespace DiceTheSpire.Shared.Patches.Tempo;
 

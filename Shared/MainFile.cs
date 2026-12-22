@@ -1,3 +1,4 @@
+using System.Reflection;
 using BaseLib.Utils;
 using DiceTheSpire.Inventor;
 using DiceTheSpire.Shared.Utility;
@@ -8,6 +9,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
 using Pikcube.Common.Code.Utility;
+using TempoLib;
 using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace DiceTheSpire.Shared;
@@ -26,6 +28,9 @@ public partial class MainFile : Node
     {
         Harmony harmony = new(ModId);
         harmony.PatchAll();
+
+        Tempo tempo = new(ModId);
+        tempo.PatchAll(Assembly.GetExecutingAssembly());
 
         BetterHooks.ModifyCardText += RangeCardDescriptionModifier.ModifyCardText;
 

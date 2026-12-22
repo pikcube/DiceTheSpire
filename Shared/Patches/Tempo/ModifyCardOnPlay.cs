@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using Pikcube.Common.Code.Utility;
-using TempoLib.TempoLibCode;
+using TempoLib;
 
 namespace DiceTheSpire.Shared.Patches.Tempo;
 
