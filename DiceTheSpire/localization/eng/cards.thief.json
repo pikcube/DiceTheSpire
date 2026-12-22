@@ -172,6 +172,8 @@
   "DICETHESPIRE-UNLUCKY_ROLL.title": "Unlucky Roll",
   "DICETHESPIRE-UPKEEP.description": "[gold]{IfUpgraded:show:Discard|Exhaust}[/gold] all [gold]Pips[/gold] in your [gold]Hand[/gold].\nGain {Energy:diceIcons()} for each [gold]Pip[/gold] [gold]{IfUpgraded:show:Discarded|Exhausted}[/gold].",
   "DICETHESPIRE-UPKEEP.title": "Upkeep",
+  "DICETHESPIRE-WAH_KI_SHOT.description": "If you have an [gold]Arrow[/gold], [gold]Shoot[/gold] it to deal {Damage:diff()} damage.\nIf not, [gold]Dislodge[/gold] an [gold]Arrow[/gold] to gain {Energy:diceIcons()} and draw {Cards:diff()} {Cards:plural:card|cards}.",
+  "DICETHESPIRE-WAH_KI_SHOT.title": "Wah Ki Shot",
   "DICETHESPIRE-WAIL.description": "Deal {Damage:diff()} damage and apply {WeakPower:diff()} [gold]Weak[/gold] to ALL enemies.",
   "DICETHESPIRE-WAIL.title": "Wail",
   "DICETHESPIRE-WAKIZASHI.description": "Deal {Damage:diff()} damage.\nDraw {Cards:diff()} cards.",
