@@ -1,6 +1,6 @@
 ﻿using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Models.Cards;
-using TempoLib.TempoLibCode;
+using TempoLib;
 
 namespace DiceTheSpire.Shared.Patches.Tempo;
 

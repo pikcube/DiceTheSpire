@@ -36,7 +36,7 @@ public class Lighter() : TheInventorCard(1, CardType.Attack, CardRarity.Uncommon
         if (cardPlay.Card == this && cardPlay.IsLastInSeries)
         {
             ArgumentNullException.ThrowIfNull(CombatState);
-            await ExhaustionPower.ApplyAsync(choiceContext, CombatState.HittableEnemies, DynamicVars.Power<ExhaustionPower>().IntValue,
+            await ExhaustionPower.ApplyAsync(choiceContext, [Owner.Creature, ..CombatState.HittableEnemies], DynamicVars.Power<ExhaustionPower>().IntValue * cardPlay.PlayCount,
                 Owner.Creature, this);
         }
     }

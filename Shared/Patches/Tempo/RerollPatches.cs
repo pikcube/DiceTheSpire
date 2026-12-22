@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Models.Potions;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
-using TempoLib.TempoLibCode;
+using TempoLib;
 
 namespace DiceTheSpire.Shared.Patches.Tempo;
 

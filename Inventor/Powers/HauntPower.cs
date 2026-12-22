@@ -5,8 +5,8 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 
 namespace DiceTheSpire.Inventor.Powers;
@@ -15,6 +15,8 @@ public class HauntPower : DiceTheSpirePower
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Ethereal)];
 
     public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
@@ -28,15 +30,13 @@ public class HauntPower : DiceTheSpirePower
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         Player player = cardPlay.Player;
-        if (player.Creature != Owner)
+        if (player.Creature != Owner || !cardPlay.IsFirstInSeries)
         {
             return;
         }
 
-        CardPile hand = PileType.Hand.GetPile(player);
-
-        CardModel[] cardsToDiscard = [.. hand.Cards.TakeRandom(Amount, player.RunState.Rng.CombatCardSelection)];
-        await CardCmd.DiscardAndDraw(choiceContext, cardsToDiscard, cardsToDiscard.Length);
+        cardPlay.Card.AddKeyword(CardKeyword.Ethereal);
+        await PowerCmd.Decrement(this);
     }
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
