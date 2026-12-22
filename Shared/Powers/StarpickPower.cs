@@ -17,7 +17,7 @@ public class StarpickPower : DiceTheSpirePower, IModifyPipOnPlayListener
     public override PowerStackType StackType => PowerStackType.Counter;
     public bool ShouldModify(Pip pip) => pip.Owner == Owner.Player;
 
-    public LocString? PipDescription
+    public LocString PipDescription
     {
         get
         {

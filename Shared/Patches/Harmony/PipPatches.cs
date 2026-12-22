@@ -1,6 +1,4 @@
-﻿using System.Data;
-using System.Reflection;
-using DiceTheSpire.Shared.Extensions;
+﻿using DiceTheSpire.Shared.Extensions;
 using DiceTheSpire.Shared.Interfaces;
 using Godot;
 using HarmonyLib;
@@ -10,6 +8,9 @@ using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Random;
 using Pikcube.Common.Code.Extensions;
 using Pikcube.Common.Code.Utility;
+using System.Data;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 
 namespace DiceTheSpire.Shared.Patches.Harmony;
 
@@ -68,12 +69,12 @@ public static class PipPatches
 public static class StarReplacementPatches
 {
     private static Texture2D? CachedStars { get; set; }
-    private static LabelSettings CountdownLabelSettings => new()
+    public static LabelSettings CountdownLabelSettings => new()
     {
         Font = ResourceLoader.Load<FontFile>($"{MainFile.ResPath}/fonts/Pangolin.ttf"),
-        FontColor = new Color(0, 0, 0),
-        OutlineColor = new Color(0, 0, 0, 0),
-        ShadowColor = new Color(0, 0, 0, 0),
+        FontColor = new Color(255, 255, 255),
+        OutlineColor = new Color(255, 255, 255, 255),
+        ShadowColor = new Color(0, 0, 0, 0)
     };
 
     public static void Postfix(NCard __instance, MegaLabel ____starLabel, TextureRect ____starIcon)
@@ -95,9 +96,65 @@ public static class StarReplacementPatches
 
         ____starIcon.Visible = true;
         ____starLabel.LabelSettings = CountdownLabelSettings;
-        ____starLabel.SetTextAutoSize(c.GetCountString());
+        SetTextAutoSizeForPangolin.SetTextAutoSize(____starLabel, c.GetCountString());
+        ____starIcon.Texture = ResourceLoader.Load<Texture2D>(PipCard.EnergyDiceconPath(MainFile.ResPath, $"countdownCard.png"));
+    }
+}
 
-        ____starIcon.Texture = ResourceLoader.Load<Texture2D>(PipCard.EnergyDiceconPath(MainFile.ResPath, $"ui_dice_dice0.png"));
+[HarmonyPatch]
+public static class SetTextAutoSizeForPangolin
+{
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    [HarmonyPatch(typeof(MegaLabel), nameof(MegaLabel.SetTextAutoSize))]
+    [HarmonyReversePatch]
+    public static void SetTextAutoSize(MegaLabel __instance, string text)
+    {
+        _ = Transpiler(null!);
+        throw new Exception("Intentional Stub");
+
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            CodeMatcher matcher = new(instructions);
+            matcher.MatchStartForward(CodeMatch.Calls(typeof(MegaLabel).DeclaredMethod("AdjustFontSize")))
+                .ThrowIfInvalid("Adjust Size Call Not Found")
+                .RemoveInstruction()
+                .Insert(CodeInstruction.Call(() => AdjustFontPatch.AdjustFontSize(null!)));
+
+            return matcher.InstructionEnumeration();
+        }
+    }
+}
+
+[HarmonyPatch]
+public static class AdjustFontPatch
+{
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    [HarmonyPatch(typeof(MegaLabel), "AdjustFontSize")]
+    [HarmonyReversePatch]
+    public static void AdjustFontSize(MegaLabel __instance)
+    {
+        _ = Transpiler(null!);
+        throw new Exception("Intentional Stub");
+
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            CodeMatcher matcher = new(instructions);
+            matcher.MatchStartForward(CodeMatch.Calls(typeof(Control).DeclaredMethod("GetThemeFont")))
+                .ThrowIfInvalid("Adjust Size Call Not Found")
+                .RemoveInstruction()
+                .Insert(CodeInstruction.Call(() => InjectPangolin(null!, null!, null!)));
+
+            return matcher.InstructionEnumeration();
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static Font InjectPangolin(object instance, string name, string type)
+    {
+        _ = instance;
+        _ = name;
+        _ = type;
+        return StarReplacementPatches.CountdownLabelSettings.Font;
     }
 }
 
