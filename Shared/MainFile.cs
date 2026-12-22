@@ -30,7 +30,7 @@ public partial class MainFile : Node
         harmony.PatchAll();
 
         Tempo tempo = new(ModId);
-        tempo.PatchAll(Assembly.GetExecutingAssembly());
+        tempo.PatchAll();
 
         BetterHooks.ModifyCardText += RangeCardDescriptionModifier.ModifyCardText;
 
