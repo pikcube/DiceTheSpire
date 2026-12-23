@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwr12cqwggsjy"
-path="res://.godot/imported/underhanded_strike.png-3e73660974cf2c17b061b1726b76f962.ctex"
+uid="uid://c5sp3vinxikn6"
+path="res://.godot/imported/dagger.png-914afc5e6dddfafe001509ec5794f0a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://DiceTheSpire/images/card_portraits/big/underhanded_strike.png"
-dest_files=["res://.godot/imported/underhanded_strike.png-3e73660974cf2c17b061b1726b76f962.ctex"]
+source_file="res://DiceTheSpire/images/card_portraits/big/dagger.png"
+dest_files=["res://.godot/imported/dagger.png-914afc5e6dddfafe001509ec5794f0a3.ctex"]
 
 [params]
 

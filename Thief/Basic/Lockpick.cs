@@ -11,7 +11,7 @@ using Pikcube.Common.Code.Extensions;
 
 namespace DiceTheSpire.Thief.Basic;
 
-public class Lockpick() : TheThiefCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self), ITranscendenceCard
+public class Lockpick() : TheThiefCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
 
@@ -32,6 +32,4 @@ public class Lockpick() : TheThiefCard(1, CardType.Skill, CardRarity.Basic, Targ
     {
         DynamicVars.Cards.UpgradeValueBy(1);
     }
-
-    public CardModel GetTranscendenceTransformedCard() => MasterKey.Create();
 }

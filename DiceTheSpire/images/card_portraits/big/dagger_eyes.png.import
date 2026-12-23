@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5hor5cyyii4b"
-path="res://.godot/imported/dagger_strike.png-d478cc76304931baa5d02309b4630c27.ctex"
+uid="uid://yoxchiyqgk01"
+path="res://.godot/imported/dagger_eyes.png-fe1f3dcbc33d5e95397b42163571d143.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://DiceTheSpire/images/card_portraits/big/dagger_strike.png"
-dest_files=["res://.godot/imported/dagger_strike.png-d478cc76304931baa5d02309b4630c27.ctex"]
+source_file="res://DiceTheSpire/images/card_portraits/big/dagger_eyes.png"
+dest_files=["res://.godot/imported/dagger_eyes.png-fe1f3dcbc33d5e95397b42163571d143.ctex"]
 
 [params]
 

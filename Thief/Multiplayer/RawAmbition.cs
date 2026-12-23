@@ -5,16 +5,17 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
-namespace DiceTheSpire.Thief.Depreciated;
+namespace DiceTheSpire.Thief.Multiplayer;
 
-public class RawAmbition() : TheThiefCard(3, CardType.Power, CardRarity.Token, TargetType.Self)
+public class RawAmbition() : TheThiefCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
+    public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip];
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (CombatState is null || cardPlay.Card != this)
+        if (CombatState is null)
         {
             return;
         }
@@ -23,6 +24,6 @@ public class RawAmbition() : TheThiefCard(3, CardType.Power, CardRarity.Token, T
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        AddKeyword(CardKeyword.Innate);
     }
 }
