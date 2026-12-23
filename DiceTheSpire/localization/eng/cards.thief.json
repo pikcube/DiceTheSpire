@@ -95,7 +95,7 @@
   "DICETHESPIRE-LUCKY_DRAW.title": "Lucky Draw",
   "DICETHESPIRE-MARMALADE.description": "Other players gain {StrengthPower:diff()} [gold]Strength[/gold].",
   "DICETHESPIRE-MARMALADE.title": "Marmalade",
-  "DICETHESPIRE-MASTER_KEY.description": "Choose a player.\nThey discard up to {Cards:diff()} cards.\nDraw {Cards:diff()} cards.",
+  "DICETHESPIRE-MASTER_KEY.description": "Choose a player.\nThey discard {Cards:diff()} cards.\nDraw {Cards:diff()} cards.",
   "DICETHESPIRE-MASTER_KEY.title": "Master Key",
   "DICETHESPIRE-MIDNIGHT_CHARM.description": "The effects of your cost X cards are increased by {Xcost:diff()}.",
   "DICETHESPIRE-MIDNIGHT_CHARM.title": "Midnight Charm",

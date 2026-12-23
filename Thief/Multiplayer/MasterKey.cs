@@ -17,7 +17,7 @@ public class MasterKey() : TheThiefCard(1, CardType.Skill, CardRarity.Rare, Targ
         ArgumentNullException.ThrowIfNull(cardPlay.Target?.Player);
 
         await CardSelectCmd.FromHandForDiscard(choiceContext, cardPlay.Target.Player,
-            new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, 0, DynamicVars.Cards.IntValue), null, this);
+            new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, DynamicVars.Cards.IntValue), null, this);
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }
 
