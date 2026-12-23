@@ -94,7 +94,7 @@
   "DICETHESPIRE-WRECKING_BALL_POWER.pipDescription": "Deal {Amount} damage to all enemies.",
   "DICETHESPIRE-WRECKING_BALL_POWER.smartDescription": "Whenever a card [gold]Counts Down[/gold], all enemies lose {Amount} health.",
   "DICETHESPIRE-WRECKING_BALL_POWER.title": "Wrecking Ball",
-  "DICETHESPIRE-CROSSED_WIRE_POWER.description": "[gold]Pips[/gold] channel a random Orb.",
+  "DICETHESPIRE-CROSSED_WIRE_POWER.description": "[gold]Pips[/gold] [gold]Channel[/gold] a random Orb.",
   "DICETHESPIRE-CROSSED_WIRE_POWER.pipDescription": "[gold]Channel[/gold] {Amount} random {Amount:plural:Orb|Orbs}.",
   "DICETHESPIRE-CROSSED_WIRE_POWER.smartDescription": "[gold]Pips[/gold] channel {Amount} random {Amount:plural:Orb|Orbs}.",
   "DICETHESPIRE-CROSSED_WIRE_POWER.title": "Crossed Wire"

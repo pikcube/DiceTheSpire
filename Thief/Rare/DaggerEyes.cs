@@ -7,11 +7,10 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DiceTheSpire.Thief.Rare;
 
-public class DaggerStrike() : TheThiefCard(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class DaggerEyes() : TheThiefCard(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5M, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, ShockModel.Shock];
-    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
     protected override bool HasEnergyCostX => true;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
