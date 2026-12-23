@@ -93,7 +93,7 @@
   "DICETHESPIRE-LOCKPICK.title": "Lockpick",
   "DICETHESPIRE-LUCKY_DRAW.description": "When you play a 1-cost card, draw {Cards:plural:a card|{diff} cards}.",
   "DICETHESPIRE-LUCKY_DRAW.title": "Lucky Draw",
-  "DICETHESPIRE-MARMALADE.description": "1-cost Attacks deal {MarmaladePower:diff()} additional damage.",
+  "DICETHESPIRE-MARMALADE.description": "Other players gain {StrengthPower:diff()} [gold]Strength[/gold].",
   "DICETHESPIRE-MARMALADE.title": "Marmalade",
   "DICETHESPIRE-MASTER_KEY.description": "Discard {Cards:diff()} cards.\nDraw {Cards:diff()} cards.\nAdd {Cards:diff()} [gold]Pips[/gold] to your [gold]Hand[/gold].",
   "DICETHESPIRE-MASTER_KEY.title": "Master Key",
