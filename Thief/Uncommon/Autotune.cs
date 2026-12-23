@@ -1,5 +1,4 @@
 ﻿using DiceTheSpire.Thief.Rare;
-using DiceTheSpire.Thief.Uncommon;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -8,7 +7,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Orbs;
 using MegaCrit.Sts2.Core.Models.Powers;
 
-namespace DiceTheSpire.Thief.Depreciated;
+namespace DiceTheSpire.Thief.Uncommon;
 
 public class Autotune() : TheThiefCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
