@@ -53,6 +53,8 @@
   "DICETHESPIRE-CROSSED_WIRE.title": "Crossed Wire",
   "DICETHESPIRE-CROWBAR.description": "[gold]Countdown[/gold] cards in your [gold]Hand[/gold] are free to play this turn.",
   "DICETHESPIRE-CROWBAR.title": "Crowbar",
+  "DICETHESPIRE-DAGGER.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage for each [gold]Pip[/gold] created this combat.",
+  "DICETHESPIRE-DAGGER.title": "Dagger",
   "DICETHESPIRE-DAGGER_EYES.description": "Deal {Damage:diff()} damage X times.",
   "DICETHESPIRE-DAGGER_EYES.title": "Dagger Eyes",
   "DICETHESPIRE-DEFEND_THIEF.description": "Gain {Block:diff()} [gold]Block[/gold].",
