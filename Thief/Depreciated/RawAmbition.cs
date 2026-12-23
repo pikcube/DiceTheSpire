@@ -5,9 +5,9 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
-namespace DiceTheSpire.Thief.Rare;
+namespace DiceTheSpire.Thief.Depreciated;
 
-public class RawAmbition() : TheThiefCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
+public class RawAmbition() : TheThiefCard(3, CardType.Power, CardRarity.Token, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip];

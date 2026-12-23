@@ -4,9 +4,9 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
-namespace DiceTheSpire.Thief.Uncommon;
+namespace DiceTheSpire.Thief.Depreciated;
 
-public class BerlinKey() : TheThiefCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class BerlinKey() : TheThiefCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 

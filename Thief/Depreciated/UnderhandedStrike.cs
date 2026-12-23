@@ -6,9 +6,9 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace DiceTheSpire.Thief.Rare;
+namespace DiceTheSpire.Thief.Depreciated;
 
-public class UnderhandedStrike() : TheThiefCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class UnderhandedStrike() : TheThiefCard(1, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 

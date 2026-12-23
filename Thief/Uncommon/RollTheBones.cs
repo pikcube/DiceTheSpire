@@ -1,17 +1,14 @@
-﻿using BaseLib.Utils;
-using DiceTheSpire.Shared.Interfaces;
+﻿using DiceTheSpire.Shared.Interfaces;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Powers;
 
-namespace DiceTheSpire.Thief.Token;
+namespace DiceTheSpire.Thief.Uncommon;
 
-[Pool(typeof(TokenCardPool))]
-public class RollTheBones() : TheThiefCard(0, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy), ICountdown
+public class RollTheBones() : TheThiefCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy), ICountdown
 {
     public int BaseCount
     {
