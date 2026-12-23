@@ -127,7 +127,7 @@
   "DICETHESPIRE-RAINBOW_STRIKE.title": "Rainbow Strike",
   "DICETHESPIRE-RAT.description": "Apply {PoisonPower:diff()} [gold]Poison[/gold].\nDraw {Cards:plural:a card|{} cards}.",
   "DICETHESPIRE-RAT.title": "Rat",
-  "DICETHESPIRE-RAW_AMBITION.description": "When you play a card, gain {Energy:diceIcons()} and increase its cost by {Energy:diff()} this turn.",
+  "DICETHESPIRE-RAW_AMBITION.description": "When another player ends their turn with unspent {Energy:diceIcons()}, gain {Energy:diceIcons()} next turn.",
   "DICETHESPIRE-RAW_AMBITION.title": "Raw Ambition",
   "DICETHESPIRE-READY_OR_NOT.description": "Deal {Damage:diff()} damage.\n{IfUpgraded:show:Apply|If the enemy intends to attack, apply} {WeakPower:diff()} [gold]Weak[/gold]{IfUpgraded:show:\nand|.\nOtherwise, apply} {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   "DICETHESPIRE-READY_OR_NOT.title": "Ready Or Not",
