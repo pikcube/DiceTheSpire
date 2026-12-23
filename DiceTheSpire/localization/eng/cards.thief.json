@@ -77,7 +77,7 @@
   "DICETHESPIRE-HONEY.title": "Honey",
   "DICETHESPIRE-HOOKSHOT.description": "Deal {Damage:diff()} damage.\nPut the next card you play back into your [gold]Hand[/gold].",
   "DICETHESPIRE-HOOKSHOT.title": "Hookshot",
-  "DICETHESPIRE-INK_SPLAT.description": "[gold]Enchant[/gold] an Attack in [gold]Hand[/gold] with [gold]Inky[/gold].",
+  "DICETHESPIRE-INK_SPLAT.description": "[gold]Enchant[/gold] an Attack in [gold]Hand[/gold] with [gold]Inky[/gold] this combat.",
   "DICETHESPIRE-INK_SPLAT.title": "Ink Splat",
   "DICETHESPIRE-KALEIDOSCOPE.description": "Transform up to {Cards:diff()} cards in hand into cards of any color.",
   "DICETHESPIRE-KALEIDOSCOPE.title": "Kaleidoscope",
