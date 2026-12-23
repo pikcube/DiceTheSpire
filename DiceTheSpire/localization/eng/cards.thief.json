@@ -168,8 +168,6 @@
   "DICETHESPIRE-TOXIC_CLAW.title": "Toxic Claw",
   "DICETHESPIRE-TRANSFORMER.description": "Deal {Damage:diff()} damage.\n[gold]Transform[/gold] 1 card into a copy of this card.",
   "DICETHESPIRE-TRANSFORMER.title": "Transformer",
-  "DICETHESPIRE-UNDERHANDED_STRIKE.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage for each [gold]Pip[/gold] in your [gold]Exhaust Pile[/gold].",
-  "DICETHESPIRE-UNDERHANDED_STRIKE.title": "Underhanded Strike",
   "DICETHESPIRE-UNLUCKY_ROLL.description": "Deal {Damage:diff()} damage.\nDraw {Cards:diff()} cards.\nDiscard any cards drawn this way that do not cost 1 {Energy:diceIcons()}.",
   "DICETHESPIRE-UNLUCKY_ROLL.title": "Unlucky Roll",
   "DICETHESPIRE-UPKEEP.description": "[gold]{IfUpgraded:show:Discard|Exhaust}[/gold] all [gold]Pips[/gold] in your [gold]Hand[/gold].\nGain {Energy:diceIcons()} for each [gold]Pip[/gold] [gold]{IfUpgraded:show:Discarded|Exhausted}[/gold].",
