@@ -18,7 +18,7 @@ public class Dagger() : TheThiefCard(1, CardType.Attack, CardRarity.Ancient, Tar
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) =>
         {
             return CombatManager.Instance.History.Entries.OfType<CardGeneratedEntry>()
-                .Count<CardGeneratedEntry>(c => c.Creator == card.Owner && c.Card is Pip);
+                .Count(c => c.Creator == card.Owner && c.Card is Pip);
         })
     ];
 
