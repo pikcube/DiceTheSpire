@@ -54,7 +54,7 @@
   "DICETHESPIRE-CROWBAR.description": "[gold]Countdown[/gold] cards in your [gold]Hand[/gold] are free to play this turn.",
   "DICETHESPIRE-CROWBAR.title": "Crowbar",
   "DICETHESPIRE-DAGGER_EYES.description": "Deal {Damage:diff()} damage X times.",
-  "DICETHESPIRE-DAGGER_ETES.title": "Dagger Eyes",
+  "DICETHESPIRE-DAGGER_EYES.title": "Dagger Eyes",
   "DICETHESPIRE-DEFEND_THIEF.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "DICETHESPIRE-DEFEND_THIEF.title": "Defend",
   "DICETHESPIRE-DETERMINATION.description": "When you are attacked, gain {DeterminationPower:diff()} [gold]Dexterity[/gold] this turn.",
