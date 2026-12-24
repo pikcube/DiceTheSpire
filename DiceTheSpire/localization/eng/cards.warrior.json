@@ -78,7 +78,7 @@
   "DICETHESPIRE-SHIELD_BASH.title": "Shield Bash",
   "DICETHESPIRE-THICK_SKIN.description": "Gain {Block:diff()} [gold]Block[/gold].\nAdd {Cards:diff()} copies of\n{IfUpgraded:show:[gold]Combat Roll+[/gold]|[gold]Combat Roll[/gold]} to your [gold]Hand[/gold].",
   "DICETHESPIRE-THICK_SKIN.title": "Thick Skin",
-  "DICETHESPIRE-TORNADO_KICK.description": "Deal {Damage:diff()} damage.\nAll copies of Tornado Kick hit {IfUpgraded:show:two|one} more {IfUpgraded:show:times|time}.",
+  "DICETHESPIRE-TORNADO_KICK.description": "Deal {Damage:diff()} damage.\nAll copies of Tornado Kick hit {IfUpgraded:show:two|one} more {IfUpgraded:show:times|time}.\n(Currently {CalculatedHitCount:diff()})",
   "DICETHESPIRE-TORNADO_KICK.title": "Tornado Kick",
   "DICETHESPIRE-CRYSTAL_SHIELD.description": "Gain block equal to {IfUpgraded:show:thrice|twice}\nthe energy cost of\nyour [gold]Hand[/gold].\n(Currently {CalculatedBlock:diff()})",
   "DICETHESPIRE-CRYSTAL_SHIELD.title": "Shield Crystal",

@@ -17,7 +17,7 @@ public class TwoHandedSword() : TheWarriorCard(3, CardType.Attack, CardRarity.Co
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(8M, DamageProps.card),
+        new DamageVar(6M, DamageProps.card),
         new PowerVar<FuryPower>(1M),
         new HitCountVar(2)
     ];
