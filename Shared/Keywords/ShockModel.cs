@@ -2,6 +2,7 @@
 using BaseLib.Patches.Content;
 using BaseLib.Utils;
 using DiceTheSpire.Shared.Extensions;
+using DiceTheSpire.Shared.Listeners;
 using DiceTheSpire.Shared.Utility;
 using JetBrains.Annotations;
 using MegaCrit.Sts2.Core.Commands;
@@ -102,11 +103,19 @@ public class ShockModel() : CustomSingletonModel(HookType.Combat)
     public static async Task UnshockCardAsync(CardModel card, PileType destination = PileType.Hand)
     {
         card.RemoveKeyword(Shocked);
+        
         if (card.Pile?.Type != PileType.Exhaust)
         {
             return;
         }
 
-        await CardPileCmd.Add(card, destination);
+        if (DiceyHooks.ShouldUnshockCardAsync(card.Owner.RunState, card.CombatState, card, out IShouldReturnShockedCardListener? modifier))
+        {
+            await CardPileCmd.Add(card, destination);
+        }
+        else if(modifier is not null)
+        {
+            await modifier.AfterReturnPreventedAsync();
+        }
     }
 }

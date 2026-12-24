@@ -8,10 +8,10 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using Pikcube.Common.Code.Extensions;
 
-namespace DiceTheSpire.Inventor.Rare;
+namespace DiceTheSpire.Inventor.Uncommon;
 
 
-public class Scissors() : TheInventorCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public class Scissors() : TheInventorCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override string GetScrapId => nameof(MagicSpanner);
 

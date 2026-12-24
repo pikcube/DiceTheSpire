@@ -245,4 +245,22 @@ public static class DiceyHooks
             await listener.AfterInspectAsync(choiceContext, cards, selectedCards, player);
         }
     }
+
+    public static bool ShouldUnshockCardAsync(IRunState runState, ICombatState? combatState, CardModel card, out IShouldReturnShockedCardListener? modifier)
+    {
+        foreach (IShouldReturnShockedCardListener listener in runState.IterateHookListeners(combatState)
+                     .OfType<IShouldReturnShockedCardListener>())
+        {
+            if (listener.ShouldReturnCardToHand(card))
+            {
+                continue;
+            }
+
+            modifier = listener;
+            return false;
+        }
+
+        modifier = null;
+        return true;
+    }
 }

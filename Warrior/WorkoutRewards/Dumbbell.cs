@@ -1,26 +1,52 @@
 ﻿using BaseLib.Extensions;
+using DiceTheSpire.Shared.Commands;
+using DiceTheSpire.Shared.DynamicVars;
+using DiceTheSpire.Shared.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DiceTheSpire.Warrior.WorkoutRewards;
 
-public class Dumbbell() : WorkoutCard(0, CardType.Skill, TargetType.Self)
+public class Dumbbell() : WorkoutCard(9, CardType.Attack, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<EnergyNextTurnPower>(3M), new EnergyVar(3)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<EnergyNextTurnPower>(DynamicVars.Power<EnergyNextTurnPower>().IntValue)];
-
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(40, DamageProps.card), .. RangeVars.Make(0, 9), new EnergyVar(1)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<EnergyNextTurnPower>(choiceContext, Owner.Creature, DynamicVars.Power<EnergyNextTurnPower>().IntValue, Owner.Creature, this);
+        if (CombatState is null)
+        {
+            return;
+        }
+
+        ArgumentNullException.ThrowIfNull(cardPlay.Target);
+
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+                .FromCard(this, cardPlay)
+                .Targeting(cardPlay.Target)
+                .WithHitFx(VfxCmd.slashPath)
+                .Execute(choiceContext);
     }
+
+
+    public override async Task AfterCardDiscarded(PlayerChoiceContext choiceContext, CardModel card)
+    {
+        if (card.Owner is null || card.Owner != this.Owner)
+        {
+            return;
+        }
+
+        await NudgeCmd.NudgeAsync(this, NudgeDuration.UntilEndOfTurn, 1, true);
+    }
+
     protected override void OnUpgrade()
     {
-        DynamicVars.Power<EnergyNextTurnPower>().UpgradeValueBy(1);
-        DynamicVars.Energy.UpgradeValueBy(1);
+        EnergyCost.UpgradeBy(-2);
+        DynamicVars.MaxRange.UpgradeValueBy(-2);
     }
 
 }

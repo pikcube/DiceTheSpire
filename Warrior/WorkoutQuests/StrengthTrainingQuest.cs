@@ -26,7 +26,7 @@ public class StrengthTrainingQuest : WorkoutQuestCard
 
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        if (card.Owner != Owner || card.Pile?.Type != PileType.Deck || card.Type == CardType.Power)
+        if (card.Owner != Owner || card.Pile?.Type != PileType.Deck || card.Type != CardType.Power)
         {
             return;
         }
