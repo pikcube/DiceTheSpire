@@ -1,4 +1,7 @@
 {
+  "DICETHESPIRE-AUTOTUNE_POWER.description": "At the start of your turn, add a helpful card to your [gold]Hand[/gold].",
+  "DICETHESPIRE-AUTOTUNE_POWER.smartDescription": "At the start of your turn, add {Amount:plural:a helpful card|{Amount} helpful cards} to your [gold]Hand[/gold].",
+  "DICETHESPIRE-AUTOTUNE_POWER.title": "Autotune",
   "DICETHESPIRE-BEAR_FORM_POWER.description": "Each turn, the Bear plays the first card for you.",
   "DICETHESPIRE-BEAR_FORM_POWER.smartDescription": "Each turn, the Bear plays the first {Amount:plural:card|{Amount} cards} for you.",
   "DICETHESPIRE-BEAR_FORM_POWER.title": "Bear Form",

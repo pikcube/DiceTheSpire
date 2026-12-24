@@ -3,7 +3,7 @@
   "DICETHESPIRE-ANTIDOTE.title": "Antidote",
   "DICETHESPIRE-APPROACH.description": "Gain {StrengthPower:diff()} [gold]Strength[/gold].\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold]{IfUpgraded:show: to ALL enemies|}.",
   "DICETHESPIRE-APPROACH.title": "Approach",
-  "DICETHESPIRE-AUTOTUNE.description": "Choose 1 of [gold]{IfUpgraded:show:Starpick+|Starpick}[/gold], [gold]{IfUpgraded:show:Roll The Bones+|Roll The Bones}[/gold], or [gold]{IfUpgraded:show:Crossed Wire+|Crossed Wire}[/gold] to add to your [gold]Hand[/gold].\nIt is free to play this turn.",
+  "DICETHESPIRE-AUTOTUNE.description": "At the start of your turn, add a helpful card to your [gold]Hand[/gold].",
   "DICETHESPIRE-AUTOTUNE.title": "Autotune",
   "DICETHESPIRE-BARBED_SPEAR.description": "Deal {Damage:diff()} damage.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   "DICETHESPIRE-BARBED_SPEAR.title": "Barbed Spear",
