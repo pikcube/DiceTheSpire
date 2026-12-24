@@ -30,12 +30,13 @@
   "DICETHESPIRE-CLOAK_POWER.description": "Lose 1 [gold]Strength[/gold] this turn.",
   "DICETHESPIRE-CLOAK_POWER.smartDescription": "Lose {Amount} [gold]Strength[/gold] this turn.",
   "DICETHESPIRE-CLOAK_POWER.title": "Cloak",
+  "DICETHESPIRE-CROSSED_WIRE_POWER.description": "[gold]Pips[/gold] [gold]Channel[/gold] a random Orb.",
+  "DICETHESPIRE-CROSSED_WIRE_POWER.pipDescription": "[gold]Channel[/gold] {Amount} random {Amount:plural:Orb|Orbs}.",
+  "DICETHESPIRE-CROSSED_WIRE_POWER.smartDescription": "[gold]Pips[/gold] channel {Amount} random {Amount:plural:Orb|Orbs}.",
+  "DICETHESPIRE-CROSSED_WIRE_POWER.title": "Crossed Wire",
   "DICETHESPIRE-DETERMINATION_POWER.description": "When you are attacked, gain 1 [gold]Dexterity[/gold] this turn.",
   "DICETHESPIRE-DETERMINATION_POWER.smartDescription": "When you are attacked, gain {Amount} [gold]Dexterity[/gold] this turn.",
   "DICETHESPIRE-DETERMINATION_POWER.title": "Determination",
-  "DICETHESPIRE-HIBERNATE_POWER.description": "At the end of your turn, gain 2 [gold]Block[/gold] for each [gold]Pip[/gold] in your [gold]Hand[/gold].",
-  "DICETHESPIRE-HIBERNATE_POWER.smartDescription": "At the end of your turn, gain {Amount} [gold]Block[/gold] for each [gold]Pip[/gold] in your [gold]Hand[/gold].",
-  "DICETHESPIRE-HIBERNATE_POWER.title": "Hibernate",
   "DICETHESPIRE-HONEY_POWER.description": "The effect of the next cost [gold]X[/gold] card you play is increased by 1",
   "DICETHESPIRE-HONEY_POWER.smartDescription": "The effect of the next cost [gold]X[/gold] card you play is increased by {Amount}",
   "DICETHESPIRE-HONEY_POWER.title": "Honey",
@@ -93,9 +94,5 @@
   "DICETHESPIRE-WRECKING_BALL_POWER.description": "Whenever a card Counts Down, all enemies lose health",
   "DICETHESPIRE-WRECKING_BALL_POWER.pipDescription": "Deal {Amount} damage to all enemies.",
   "DICETHESPIRE-WRECKING_BALL_POWER.smartDescription": "Whenever a card [gold]Counts Down[/gold], all enemies lose {Amount} health.",
-  "DICETHESPIRE-WRECKING_BALL_POWER.title": "Wrecking Ball",
-  "DICETHESPIRE-CROSSED_WIRE_POWER.description": "[gold]Pips[/gold] [gold]Channel[/gold] a random Orb.",
-  "DICETHESPIRE-CROSSED_WIRE_POWER.pipDescription": "[gold]Channel[/gold] {Amount} random {Amount:plural:Orb|Orbs}.",
-  "DICETHESPIRE-CROSSED_WIRE_POWER.smartDescription": "[gold]Pips[/gold] channel {Amount} random {Amount:plural:Orb|Orbs}.",
-  "DICETHESPIRE-CROSSED_WIRE_POWER.title": "Crossed Wire"
+  "DICETHESPIRE-WRECKING_BALL_POWER.title": "Wrecking Ball"
 }
