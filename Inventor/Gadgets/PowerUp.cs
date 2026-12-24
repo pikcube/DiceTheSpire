@@ -18,7 +18,7 @@ public class PowerUp() : GadgetModel(nameof(PowerUp))
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (dealer == Parent?.Owner.Creature)
+        if (dealer == Parent?.Owner.Creature && props.IsPoweredAttack())
         {
             return (100 + Power) / 100m;
         }
