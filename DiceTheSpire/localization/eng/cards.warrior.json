@@ -60,7 +60,7 @@
   "DICETHESPIRE-NAIL_BAT.title": "Nail Bat",
   "DICETHESPIRE-SUPER_SET.description": "Whenever you draw a [gold]Quest[/gold] card, draw {SuperSetPower:diff()} {IfUpgraded:show:cards|card}.",
   "DICETHESPIRE-SUPER_SET.title": "Super Set",
-  "DICETHESPIRE-BATTLE_AXE_STRIKE.description": "Deal {Damage:diff()} damage.\n[gold]Dodge[/gold] {Cards:diff()} cards {Repeat:diff()} times.",
+  "DICETHESPIRE-BATTLE_AXE_STRIKE.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.\n[gold]Dodge[/gold] {Cards:diff()} cards {Repeat:diff()} times.",
   "DICETHESPIRE-BATTLE_AXE_STRIKE.title": "Battle Axe Strike",
   "DICETHESPIRE-CROSSBOW.description": "Deal {Damage:diff()} damage to ALL enemies.",
   "DICETHESPIRE-CROSSBOW.title": "Crossbow",
@@ -135,7 +135,7 @@
   "DICETHESPIRE-SPEEDBUMP.title": "Speedbump",
   "DICETHESPIRE-ACORN_SHIELD.description": "Gain {AcornShieldPower:diff()} [gold]Block[/gold] each time you play a card with a modified cost.",
   "DICETHESPIRE-ACORN_SHIELD.title": "Acorn Shield",
-  "DICETHESPIRE-QUICK_ATTACK.description": "Deal {Damage:diff()} damage to a random enemy.\nAt the start of your turn, if this card is in your [gold]Hand[/gold], play it.",
+  "DICETHESPIRE-QUICK_ATTACK.description": "Deal {Damage:diff()} damage to a random enemy.\nWhen drawn, deal {Damage:diff()} damage to a random enemy.",
   "DICETHESPIRE-QUICK_ATTACK.title": "Quick Attack",
   "DICETHESPIRE-FLAMING_SWORD_STRIKE.description": "Deal {Damage:diff()} damage.\nGain {VigorPower:diff()} [gold]Vigor[/gold].\nThis card does not\nconsume [gold]Vigor[/gold].",
   "DICETHESPIRE-FLAMING_SWORD_STRIKE.title": "Flaming Sword Strike",
@@ -209,7 +209,7 @@
   "DICETHESPIRE-SOMERSAULT.title": "Somersault",
   "DICETHESPIRE-REST_DAY.description": "Gain {BlockNextTurnPower:diff()} [gold]Block[/gold] next turn.",
   "DICETHESPIRE-REST_DAY.title": "Rest Day",
-  "DICETHESPIRE-DUMBBELL.description": "Gain {Energy:diceIcons()} next turn.",
+  "DICETHESPIRE-DUMBBELL.description": "Deal {Damage:diff()} damage.\nCosts {Energy:diceIcons()} less for each card you [gold]Discard[/gold] this turn.",
   "DICETHESPIRE-DUMBBELL.title": "Dumbbell",
   "DICETHESPIRE-BREATHING_EXERCISES.description": "Gain {FuryPower:diff()} [gold]Fury[/gold].",
   "DICETHESPIRE-BREATHING_EXERCISES.title": "Breathing Exercises",
@@ -266,7 +266,11 @@
   "DICETHESPIRE-STUNLOCK_QUEST.description": "Removing this card from your deck transforms it into a [gold]Stunlock[/gold] instead.",
   "DICETHESPIRE-STUNLOCK_QUEST.title": "Stunlock Workout",
   "DICETHESPIRE-DIVINE_SWORD.description": "Deal {Damage:diff()} damage.\nGain {FuryPower:diff()} [gold]Fury[/gold].",
-  "DICETHESPIRE-DIVINE_SWORD.title": "Divine Sword"
+  "DICETHESPIRE-DIVINE_SWORD.title": "Divine Sword",
+  "DICETHESPIRE-WORKOUT_MIRROR_QUEST.description": "After adding {QuestsRemaining} more {QuestsRemaining:plural:card|cards} to your deck, transforms into a [gold]Workout Mirror[/gold].",
+  "DICETHESPIRE-WORKOUT_MIRROR_QUEST.title": "Workout Mirror Workout",
+  "DICETHESPIRE-WORKOUT_MIRROR.description": "Gain {Energy:diceIcons()} next turn.",
+  "DICETHESPIRE-WORKOUT_MIRROR.title": "Workout Mirror"
 
 
 }     

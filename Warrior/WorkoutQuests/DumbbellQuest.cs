@@ -26,7 +26,7 @@ public class DumbbellQuest : WorkoutQuestCard
 
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        if (card.Owner != Owner || card.Pile?.Type != PileType.Deck || card.Rarity == CardRarity.Common)
+        if (card.Owner != Owner || card.Pile?.Type != PileType.Deck || card.Rarity != CardRarity.Common)
         {
             return;
         }

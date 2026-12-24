@@ -13,7 +13,7 @@ public class BattleAxeStrike() : TheWarriorCard(2, CardType.Attack, CardRarity.U
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3), new DamageVar(10, DamageProps.card), new RepeatVar(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3), new DamageVar(4, DamageProps.card), new RepeatVar(2), new HitCountVar(2)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(BetterStaticHoverTips.Dodge)];
 
 
@@ -25,6 +25,7 @@ public class BattleAxeStrike() : TheWarriorCard(2, CardType.Attack, CardRarity.U
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx(VfxCmd.slashPath)
+            .WithHitCount(DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
 
         
