@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Runs;
 namespace DiceTheSpire.Shared.Relics;
 
 [UsedImplicitly]
-public class AthleticSponsership : TheWarriorRelic
+public class ChallengersGauntlets : TheWarriorRelic
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
 

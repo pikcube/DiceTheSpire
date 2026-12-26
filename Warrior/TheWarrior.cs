@@ -38,7 +38,7 @@ public class TheWarrior : PlaceholderCharacterModel
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
         //ModelDb.Relic<CombatRoll>()  
-        ModelDb.Relic<AthleticSponsership>()
+        ModelDb.Relic<ChallengersGauntlets>()
     ];
 
     public override CardPoolModel CardPool => ModelDb.CardPool<TheWarriorCardPool>();
