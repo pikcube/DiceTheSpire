@@ -11,6 +11,7 @@ namespace DiceTheSpire.Warrior.WorkoutRewards;
 public class Equilibrium() : WorkoutCard(1, CardType.Skill, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RetainHandPower>(1M), new CardsVar(4)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);

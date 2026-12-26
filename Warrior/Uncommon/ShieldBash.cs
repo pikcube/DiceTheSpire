@@ -10,7 +10,7 @@ namespace DiceTheSpire.Warrior.Uncommon;
 
 public class ShieldBash() : TheWarriorCard(4, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(16, BlockProps.card), new DamageVar(16, DamageProps.card), .. RangeVars.Make(0, 3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(18, BlockProps.card), new DamageVar(18, DamageProps.card), .. RangeVars.Make(0, 3)];
     public override bool GainsBlock => true;
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
