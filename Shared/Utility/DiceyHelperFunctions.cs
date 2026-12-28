@@ -157,6 +157,7 @@ public static class DiceyHelperFunctions
             SlothPower => SlothPatch.IsKnowledgeDemonDoingStuff,
             WasteAwayPower => WasteAwayPatch.IsKnowledgeDemonDoingStuff,
             DisintegrationPower => DisintegrationPatch.IsKnowledgeDemonDoingStuff,
+            AmnesiaPower => AmnesiaPatch.IsKnowledgeDemonDoingStuff,
             _ => false
         };
     }
