@@ -29,6 +29,7 @@ public class PredeterminedCardReward(IEnumerable<CardModel> cardsToOffer, CardCr
     public override void Populate()
     {
         _ = Transpiler(null!);
+        _ = SetRerollOptions(0, null!);
         return;
 
         static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
