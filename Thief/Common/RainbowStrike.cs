@@ -16,7 +16,7 @@ public class RainbowStrike() : TheThiefCard(1, CardType.Attack, CardRarity.Commo
     [
         ..MakeCalculatedDamage(6, (card, _) =>
         {
-            return card.Owner.Deck.Cards.DistinctBy(c => c.Pool.Id).Count();
+            return card.Owner.Deck.Cards.DistinctBy(c => c.VisualCardPool.Id).Count();
         }, 2)
     ];
 
