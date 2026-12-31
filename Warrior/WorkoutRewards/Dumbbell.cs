@@ -13,9 +13,10 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DiceTheSpire.Warrior.WorkoutRewards;
 
-public class Dumbbell() : WorkoutCard(9, CardType.Attack, TargetType.AnyEnemy)
+public class Dumbbell() : WorkoutCard(0, CardType.Attack, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(40, DamageProps.card), .. RangeVars.Make(0, 9), new EnergyVar(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(20, DamageProps.card)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (CombatState is null)
@@ -32,21 +33,9 @@ public class Dumbbell() : WorkoutCard(9, CardType.Attack, TargetType.AnyEnemy)
                 .Execute(choiceContext);
     }
 
-
-    public override async Task AfterCardDiscarded(PlayerChoiceContext choiceContext, CardModel card)
-    {
-        if (card.Owner is null || card.Owner != this.Owner)
-        {
-            return;
-        }
-
-        await NudgeCmd.NudgeAsync(this, NudgeDuration.UntilEndOfTurn, 1, true);
-    }
-
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-2);
-        DynamicVars.MaxRange.UpgradeValueBy(-2);
+        DynamicVars.Damage.UpgradeValueBy(5);
     }
 
 }
