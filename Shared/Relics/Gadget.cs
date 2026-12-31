@@ -1,8 +1,6 @@
 ﻿using BaseLib.Abstracts;
-using BaseLib.Extensions;
 using BaseLib.Utils;
 using DiceTheSpire.Inventor.Gadgets;
-using DiceTheSpire.Inventor.Powers;
 using DiceTheSpire.Inventor.Token;
 using DiceTheSpire.Shared.Interfaces;
 using DiceTheSpire.Shared.Listeners;
@@ -30,10 +28,9 @@ public class Gadget : DiceTheSpireRelic, IGadgetParent, IModifyFlavorRelic
     private static GadgetModel[] RunStateHooks(RunState state)
     {
         return [.. state.Players
-            .Where(p => !p.HasPower<GadgetPower>())
             .SelectMany(p => p.Relics.OfType<Gadget>())
             .Select(g => g.LinkedGadgetModel)
-            .Where(g => g.HookType == CustomSingletonModel.HookType.Combat)];
+            .Where(g => g.HookType == CustomSingletonModel.HookType.Run)];
     }
 
     public override RelicRarity Rarity => RelicRarity.Starter;

@@ -1,10 +1,10 @@
 ﻿using BaseLib.Abstracts;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Models.Cards;
+using TempoLib;
 
 namespace DiceTheSpire.Shared.Patches.Tempo;
 
-[HarmonyPatch(typeof(WasteAway), nameof(WasteAway.OnChosen))]
+[TempoPatch(typeof(WasteAway), nameof(WasteAway.OnChosen))]
 public class WasteAwayPatch() : CustomSingletonModel(HookType.Combat)
 {
     public static bool IsKnowledgeDemonDoingStuff => WasteAwaysInProgress.Count > 0;

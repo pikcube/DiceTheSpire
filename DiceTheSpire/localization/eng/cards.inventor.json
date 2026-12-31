@@ -123,7 +123,7 @@
   "DICETHESPIRE-RESISTOR.description.multi": "Gain {Block:diff()} [gold]Block[/gold].\nGive any player {Block:diff()} [gold]Block[/gold].",
   "DICETHESPIRE-RESISTOR.description.single": "Gain {Block:diff()} [gold]Block[/gold] twice.",
   "DICETHESPIRE-RESISTOR.title": "Resistor",
-  "DICETHESPIRE-RESONANCE.description": "Whenever you would apply a debuff to yourself, apply a random debuff to ALL enemies.",
+  "DICETHESPIRE-RESONANCE.description": "Whenever you apply a debuff, deal {ResonancePower:diff()} damage to ALL enemies.",
   "DICETHESPIRE-RESONANCE.title": "Resonance",
   "DICETHESPIRE-ROCK.description": "[gold]Held[/gold]: Deal {Damage:diff()} damage to a random enemy.",
   "DICETHESPIRE-ROCK.title": "Rock",

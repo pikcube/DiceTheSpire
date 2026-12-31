@@ -31,7 +31,7 @@ public static class RewardSetOfferPatches
     }
 }
 
-
+//[HarmonyPatch]
 //public static class RewardSetOfferMoveNextPatches
 //{
 

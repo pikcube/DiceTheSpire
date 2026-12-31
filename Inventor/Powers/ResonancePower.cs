@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DiceTheSpire.Inventor.Powers;
 
@@ -25,19 +26,13 @@ public class ResonancePower : DiceTheSpirePower
             return;
         }
 
-        if (!DiceyHelperFunctions.IsSelfDebuff(Owner, power, target, amount, applier) || power is ITemporaryPower)
+        if (!DiceyHelperFunctions.IsDebuffFromOwner(Owner, power, amount, applier) || power is ITemporaryPower)
         {
             return;
         }
 
         HookPlayerChoiceContext choiceContext = new(Owner.Player, LocalContext.NetId ?? 0, GameActionType.Combat);
 
-        foreach (Creature creature in CombatState.Enemies)
-        {
-            for (int n = 0; n < Amount; ++n)
-            {
-                await RandomDebuffManager.ApplyRandomDebuffAsync(choiceContext, CombatState.RunState, creature, Owner, null);
-            }
-        }
+        await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, Amount, DamageProps.nonCardUnpowered, Owner);
     }
 }

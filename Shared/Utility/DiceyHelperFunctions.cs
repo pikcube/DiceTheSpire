@@ -89,14 +89,27 @@ public static class DiceyHelperFunctions
     /// </summary>
     /// <param name="owner">The "self" in self debuff.</param>
     /// <param name="power">The power we are applying (can be the canonical instance).</param>
-    /// <param name="target">The target of teh debuff.</param>
+    /// <param name="target">The target of the debuff.</param>
     /// <param name="amount">The amount we are applying.</param>
     /// <param name="applier">The creature applying the debuff (if any).</param>
     /// <returns>True if this passes all the checks for being a self debuff.</returns>
     public static bool IsSelfDebuff(Creature owner, PowerModel power, Creature target, decimal amount, Creature? applier)
     {
-        return target == owner && 
-               applier == owner && 
+        return target == owner && IsDebuffFromOwner(owner, power, amount, applier);
+    }
+
+    /// <summary>
+    /// Check if a power application is a debuff applied by the owner.
+    /// </summary>
+    /// <param name="owner">The "self" in self debuff.</param>
+    /// <param name="power">The power we are applying (can be the canonical instance).</param>
+    /// <param name="amount">The amount we are applying.</param>
+    /// <param name="applier">The creature applying the debuff (if any).</param>
+    /// <returns>True if this passes all the checks for being a self debuff.</returns>
+    public static bool IsDebuffFromOwner(Creature owner, PowerModel power, decimal amount,
+        Creature? applier)
+    {
+        return applier == owner &&
                IsDebuffAtAmount(power, amount) &&
                !IsBannedDebuff(power);
     }
@@ -144,6 +157,7 @@ public static class DiceyHelperFunctions
             SlothPower => SlothPatch.IsKnowledgeDemonDoingStuff,
             WasteAwayPower => WasteAwayPatch.IsKnowledgeDemonDoingStuff,
             DisintegrationPower => DisintegrationPatch.IsKnowledgeDemonDoingStuff,
+            AmnesiaPower => AmnesiaPatch.IsKnowledgeDemonDoingStuff,
             _ => false
         };
     }

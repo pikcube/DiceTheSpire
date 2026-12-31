@@ -9,8 +9,9 @@ public class AutotunePower : DiceTheSpirePower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        return base.AfterPlayerTurnStart(choiceContext, player);
+        //todo
+        await Task.CompletedTask;
     }
 }
