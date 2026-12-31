@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DiceTheSpire.Inventor.Uncommon;
 
-public class CactusNeedle() : TheInventorCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class CactusNeedle() : TheInventorCard(-1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Unplayable];
 
