@@ -267,14 +267,18 @@
   "DICETHESPIRE-STUNLOCK_QUEST.title": "Stunlock Workout",
   "DICETHESPIRE-DIVINE_SWORD.description": "Deal {Damage:diff()} damage.\nGain {FuryPower:diff()} [gold]Fury[/gold].",
   "DICETHESPIRE-DIVINE_SWORD.title": "Divine Sword",
-  "DICETHESPIRE-WORKOUT_MIRROR_QUEST.description": "After adding {QuestsRemaining} more {QuestsRemaining:plural:card|cards} to your deck, transforms into a [gold]Workout Mirror[/gold].",
+  "DICETHESPIRE-WORKOUT_MIRROR_QUEST.description": "After adding {QuestsRemaining} more [gold]quest[/gold] {QuestsRemaining:plural:card|cards} to your deck, transforms into a [gold]Workout Mirror[/gold].",
   "DICETHESPIRE-WORKOUT_MIRROR_QUEST.title": "Workout Mirror Workout",
   "DICETHESPIRE-WORKOUT_MIRROR.description": "Gain {Energy:diceIcons()} next turn.",
   "DICETHESPIRE-WORKOUT_MIRROR.title": "Workout Mirror",
   "DICETHESPIRE-ATHLETIC_SPONSERSHIP_QUEST.description": "After spending {GoldRemaining} more [gold]Gold[/gold] at a [gold]Shop[/gold], transforms into a [gold]Athletic Sponsership[/gold].",
   "DICETHESPIRE-ATHLETIC_SPONSERSHIP_QUEST.title": "Athletic Sponsership Workout",
   "DICETHESPIRE-ATHLETIC_SPONSERSHIP.description": "Add {Cards:diff()} random {IfUpgraded:show:\n[gold]Upgraded[/gold] |}[gold]Colorless[/gold]\ncards to your hand.\nThey become [gold]Sly[/gold].",
-  "DICETHESPIRE-ATHLETIC_SPONSERSHIP.title": "Athletic Sponsership"
+  "DICETHESPIRE-ATHLETIC_SPONSERSHIP.title": "Athletic Sponsership",
+  "DICETHESPIRE-PROTEIN_SHAKE_QUEST.description": "After discarding {PotionDiscardsRemaining} {PotionDiscardsRemaining:plural:[gold]Potion[/gold]|[gold]Potions[/gold]}, transforms into a [gold]Protein Shake[/gold].",
+  "DICETHESPIRE-PROTEIN_SHAKE_QUEST.title": "Protein Shake Workout",
+  "DICETHESPIRE-PROTEIN_SHAKE.description": "Procure {Repeat:diff()} [gold]Poison Potions[/gold].",
+  "DICETHESPIRE-PROTEIN_SHAKE.title": "Protein Shake"
 
 
 }     
