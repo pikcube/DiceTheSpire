@@ -23,13 +23,14 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves;
 using Pikcube.Common.Code.Extensions;
 using Pikcube.Common.Code.Utility;
 
 namespace DiceTheSpire.Shared.Utility;
 
 [UsedImplicitly]
-public class ScrapManager() : CustomSingletonModel(HookType.Run), IRunInitializedListener, ICreatingNewRunListener
+public class ScrapManager() : CustomSingletonModel(HookType.Run), IRunInitializedListener, ICreatingNewRunListener, IRunLoadedFromSaveListener
 {
     public enum ScrapDebugMode
     {
@@ -398,6 +399,20 @@ public class ScrapManager() : CustomSingletonModel(HookType.Run), IRunInitialize
             //Never do this, I can prove this runs syncronously but that's exceptionally rare
             Gadget gadget = RelicCmd.Obtain<Gadget>(p).GetAwaiter().GetResult();
             gadget.GadgetId = GadgetId(p);
+        }
+    }
+
+    public void AfterRunLoadedFromSave(RunState runState, SerializableRun save)
+    {
+        foreach (Player p in runState.Players)
+        {
+            if (p.Character is not TheInventor)
+            {
+                continue;
+            }
+
+            Gadget? gadget = p.GetRelic<Gadget>();
+            gadget?.GadgetId = CurrentGadgetId.Get(p) ?? gadget.GadgetId;
         }
     }
 
