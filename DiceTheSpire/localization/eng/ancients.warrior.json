@@ -105,7 +105,7 @@
   "VAKUU.talk.DICETHESPIRE-THE_WARRIOR.0-0.next": "Proceed",
   "VAKUU.talk.DICETHESPIRE-THE_WARRIOR.0-1.char": "Really? That is great news. Sign me up!",
   "VAKUU.talk.DICETHESPIRE-THE_WARRIOR.0-1.next": "Sign off",
-  "VAKUU.talk.DICETHESPIRE-THE_WARRIOR.0-2.char": "[i][font_size=22][sine](Really he signed the contract already?)[/sine][/font_size][/i] [jitter]You won't regret this arrangement![/jitter]",
+  "VAKUU.talk.DICETHESPIRE-THE_WARRIOR.0-2.ancient": "[i][font_size=22][sine](Really he signed the contract already?)[/sine][/font_size][/i] [jitter]You won't regret this arrangement![/jitter]",
   "VAKUU.talk.DICETHESPIRE-THE_WARRIOR.1-0r.ancient": "I bet you feel [jitter]stronger[/jitter] with me in your corner! Think of how [jitter]powerful[/jitter] you can become with just a few more pacts!",
   "VAKUU.talk.DICETHESPIRE-THE_WARRIOR.1-0r.next": "Sign up",
   "VAKUU.talk.DICETHESPIRE-THE_WARRIOR.1-1r.char": "I love free stuff! Your the best!",
@@ -166,7 +166,7 @@
   "PAEL.talk.DICETHESPIRE-THE_WARRIOR.2-3.ancient": "[thinky_dots] No... He is too dangerous... There no need for violence here... Have part of me... find peace...[/thinky_dots]",
 
 
-  "OROBAS.talk.DICETHESPIRE-THE_WARRIOR.0-0.char": "[tremble]Ahhh![/tremble] A gaint worm! Are you a friend or foe?",
+  "OROBAS.talk.DICETHESPIRE-THE_WARRIOR.0-0.char": "[jitter]Ahhh! A gaint worm![/jitter] Are you a friend or foe?",
   "OROBAS.talk.DICETHESPIRE-THE_WARRIOR.0-0.next": "Conversate",
   "OROBAS.talk.DICETHESPIRE-THE_WARRIOR.0-1.ancient": "Orobas is a friend! Friend! See! Orobas has gifts for cube man!",
   "OROBAS.talk.DICETHESPIRE-THE_WARRIOR.0-1.next": "Reply",

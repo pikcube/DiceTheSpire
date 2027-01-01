@@ -16,7 +16,7 @@ public class Javelin() : TheWarriorCard(3, CardType.Skill, CardRarity.Rare, Targ
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), .. RangeVars.Make(3, 3)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        CardSelectorPrefs cardSelectorPrefs = new(DiceySelection.ToPull, 0, 2);
+        CardSelectorPrefs cardSelectorPrefs = new(DiceySelection.ToPlay, 0, DynamicVars.Cards.IntValue);
         IEnumerable<CardModel> results = await CardSelectCmd.FromCombatPile(choiceContext, PileType.Discard.GetPile(Owner), Owner, cardSelectorPrefs);
         foreach (CardModel card in results)
         {
@@ -32,10 +32,11 @@ public class Javelin() : TheWarriorCard(3, CardType.Skill, CardRarity.Rare, Targ
     {
         return CardsInAutoplay.Contains(card) && isAutoPlay && cardLocation.pileType == PileType.Discard ? new CardLocation(cardLocation.player, PileType.Draw, CardPilePosition.Random) : cardLocation;
     }
+
     protected override void OnUpgrade()
     {
-        DynamicVars.MinRange.UpgradeValueBy(-3);
-        //DynamicVars.MaxRange.UpgradeValueBy(-1);
+        DynamicVars.Cards.UpgradeValueBy(1);
+        //DynamicVars.MinRange.UpgradeValueBy(-3);
     }
 
     protected override void AfterCloned()

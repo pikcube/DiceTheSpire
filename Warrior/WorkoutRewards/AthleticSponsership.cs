@@ -13,7 +13,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
 
 namespace DiceTheSpire.Warrior.WorkoutRewards;
-public class AthleticSponsership() : WorkoutCard(2, CardType.Skill, TargetType.Self)
+public class AthleticSponsership() : WorkoutCard(1, CardType.Skill, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];

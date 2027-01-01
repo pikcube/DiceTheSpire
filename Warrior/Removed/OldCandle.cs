@@ -12,6 +12,10 @@
 
 //namespace DiceTheSpire.Warrior.Uncommon;
 
+
+//"DICETHESPIRE-CANDLE.description": "Select any number\nof cards to [gold]Nudge[/gold].\nGain {Block:diff()} [gold]Block[/gold] for each card.\nAdd a [gold]Burn[/gold] to your\n[gold]Discard Pile[/gold].",
+//  "DICETHESPIRE-CANDLE.title": "Candle",
+
 //public class OldCandle() : TheWarriorCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 //{
 
